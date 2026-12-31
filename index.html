@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sillplate | The operating system for home improvement companies</title>
+<meta name="description" content="Sillplate is the AI operating system for home improvement companies. One clean source of truth for your jobs, photos and numbers, estimates drafted for you, and a person who signs off before anything reaches a customer.">
+<link rel="canonical" href="https://sillplate.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sillplate.com/">
+<meta property="og:title" content="Sillplate: your business sits on it. Make sure it doesn't rot.">
+<meta property="og:description" content="The AI operating system for home improvement companies. Built inside our own company first. Request early access.">
+<meta property="og:image" content="https://sillplate.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121A17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: left-aligned column, 1120px max. One recurring device: the logo's three layers, widest at the base, with the amber plate in the middle. */
+:root{--ground:#F7F6F2;--surface:#FFFFFF;--ink:#121A17;--plate:#F0A030;--plate-deep:#9C5D06;--muted:#5A635E;--line:#DAD7CD;--field:#BDB9AD;--on-ink:#FFFFFF;--on-ink-muted:#B9C2BD;--font:'Sora','Avenir Next','Segoe UI',system-ui,sans-serif;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3{text-wrap:balance;letter-spacing:-0.03em;line-height:1.08}
+h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:700}
+.wrap{width:min(1120px,100% - 48px);margin-inline:auto}
+.lede{font-size:1.2rem;line-height:1.55;color:var(--muted);max-width:34em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:14px;background:var(--ink);color:var(--on-ink);font:600 1.0625rem/1 var(--font);text-decoration:none;cursor:pointer}
+.btn:hover{background:#26332D}
+a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.brand{display:inline-flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-weight:700;font-size:1.6rem;letter-spacing:-0.04em;line-height:1}
+.brand svg{width:44px;height:auto;display:block}
+.top .btn{min-height:44px;padding:0 18px;font-size:0.95rem;border-radius:12px}
+</style>
+<header class="wrap top">
+  <a class="brand" href="#top" aria-label="Sillplate, back to top">
+    <svg viewBox="0 0 132 89" aria-hidden="true"><rect x="36" y="0" width="60" height="21" rx="6" fill="#121A17"/><rect x="18" y="34" width="96" height="21" rx="6" fill="#F0A030"/><circle cx="30" cy="44.5" r="4.5" fill="#121A17"/><circle cx="102" cy="44.5" r="4.5" fill="#121A17"/><rect x="0" y="68" width="132" height="21" rx="6" fill="#121A17"/></svg>
+    <span>sillplate</span>
+  </a>
+  <a class="btn" href="#early-access">Get early access</a>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);gap:56px;align-items:center;padding:48px 0 88px}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4.5rem);font-weight:700;line-height:1.03;letter-spacing:-0.04em}
+.hero .lede{margin-top:24px}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:32px}
+.hero-actions a.more{color:var(--ink);font-weight:600;font-size:1rem;text-underline-offset:5px}
+.hero-note{margin-top:20px;font-size:0.95rem;color:var(--muted)}
+.stack{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;max-width:500px;margin-left:auto}
+.layer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:98px;padding:16px 20px;border-radius:22px;text-align:center}
+.layer strong{font-size:0.97rem;font-weight:600;line-height:1.25;letter-spacing:-0.01em;text-wrap:balance}
+.layer span{font-size:0.8125rem;line-height:1.3}
+.layer-top{width:64%;background:var(--ink);color:var(--on-ink)}
+.layer-base{width:100%;background:var(--ink);color:var(--on-ink)}
+.layer-top span,.layer-base span{color:var(--on-ink-muted)}
+.layer-plate{width:82%;flex-direction:row;justify-content:space-between;gap:12px;background:var(--plate);color:var(--ink)}
+.layer-plate div{display:flex;flex-direction:column;gap:2px}
+.layer-plate strong{font-size:1.7rem;font-weight:700;letter-spacing:-0.04em;line-height:1}
+.layer-plate i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--ink)}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:44px;padding:28px 0 64px}.stack{margin-inline:auto}}
+</style>
+<main>
+<section class="wrap hero">
+  <div>
+    <h1>Your business sits on it. Make sure it doesn’t rot.</h1>
+    <p class="lede">Sillplate is the AI operating system for home improvement companies. It pulls your jobs, photos and numbers into one clean place, drafts the estimate, and stops for a person to sign off before anything reaches a customer.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#early-access">Get early access</a>
+      <a class="more" href="#how-a-job-runs">See how a job runs</a>
+    </div>
+    <p class="hero-note">In progress. We are building it inside our own company first.</p>
+  </div>
+  <div class="stack" role="img" aria-label="Three layers, widest at the bottom. The tools you already run are the base. Sillplate sits on them as one clean source of truth. What your customers see sits on Sillplate.">
+    <div class="layer layer-top"><span>What your customers see</span><strong>Estimates, schedules, invoices</strong></div>
+    <div class="layer layer-plate"><i></i><div><strong>sillplate</strong><span>One clean source of truth</span></div><i></i></div>
+    <div class="layer layer-base"><strong>Jobber, CompanyCam, your bank</strong><span>The tools you already run</span></div>
+  </div>
+</section>
+
+<style>
+.name{border-top:1px solid var(--line);padding:88px 0}
+.name .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.name p{margin-top:20px;max-width:30em}
+.rot{list-style:none;padding:0;border-bottom:1px solid var(--line)}
+.rot li{display:flex;gap:16px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);font-size:1.25rem;font-weight:500;line-height:1.35;letter-spacing:-0.015em}
+.rot li::before{content:"";flex:none;width:9px;height:9px;background:var(--plate);transform:translateY(-2px)}
+.rot-after{margin-top:20px;color:var(--muted)}
+@media (max-width:860px){.name{padding:64px 0}.name .cols{grid-template-columns:1fr;gap:36px}}
+</style>
+<section class="name">
+  <div class="wrap cols">
+    <div>
+      <h2>Every contractor knows what a sill plate is.</h2>
+      <p>It is the board the whole frame sits on. When it rots, everything above it fails, and nobody sees it until the floor goes soft.</p>
+      <p>Your company has one too. It is the information under every estimate, schedule and invoice. In most companies it looks like this.</p>
+    </div>
+    <div>
+      <ul class="rot">
+        <li>Notes in a text thread.</li>
+        <li>Photos in three apps.</li>
+        <li>A spreadsheet nobody has touched since August.</li>
+        <li>A number the estimator remembers one way and you remember another.</li>
+      </ul>
+      <p class="rot-after">Everything above it looks fine until a job goes wrong.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.does{padding:0 0 88px}
+.does h2{max-width:16em}
+.rows{margin-top:40px;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;padding:28px 0;border-top:1px solid var(--line)}
+.row h3{font-size:1.375rem;font-weight:700;letter-spacing:-0.025em;line-height:1.2}
+.row p{max-width:36em}
+@media (max-width:860px){.does{padding-bottom:64px}.row{grid-template-columns:1fr;gap:10px;padding:24px 0}}
+</style>
+<section class="wrap does">
+  <h2>One plate under the whole company.</h2>
+  <div class="rows">
+    <div class="row">
+      <h3>One source of truth</h3>
+      <p>Customers, photos, scopes, pricing, approvals and the bank account in one clean place. Sillplate reads from the tools you already run, starting with Jobber and CompanyCam.</p>
+    </div>
+    <div class="row">
+      <h3>Estimates drafted for you</h3>
+      <p>Photos and notes from the site visit go in. A full scope of work and a priced draft quote come out, ready for review the next morning.</p>
+    </div>
+    <div class="row">
+      <h3>Prices tested against the market</h3>
+      <p>A panel of AI models prices every job blind. Then a second AI plays the homeowner who thinks it costs too much, so the weak spots show up before the customer finds them.</p>
+    </div>
+    <div class="row">
+      <h3>A person always signs off</h3>
+      <p>AI does the typing. People make the calls. Nothing reaches a customer until the estimator and the owner approve it.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.runs{padding:0 0 96px}
+.rail{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:44px;padding:0;list-style:none}
+.rail::before{content:"";position:absolute;left:0;right:0;top:9px;height:26px;border-radius:9px;background:var(--plate)}
+.rail li{position:relative}
+.bolt{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--on-ink);font-weight:700;font-size:1.0625rem;line-height:1}
+.rail h3{margin-top:20px;font-size:1.25rem;font-weight:700;letter-spacing:-0.025em}
+.rail p{margin-top:8px;font-size:1rem;color:var(--muted)}
+@media (max-width:860px){.runs{padding-bottom:64px}.rail{grid-template-columns:1fr;gap:30px;margin-top:36px}.rail::before{left:9px;right:auto;top:0;bottom:0;width:26px;height:auto}.rail li{padding-left:68px;min-height:44px}.bolt{position:absolute;left:0;top:0}.rail h3{margin-top:0;padding-top:8px}}
+</style>
+<section class="wrap runs" id="how-a-job-runs">
+  <h2>How a job runs.</h2>
+  <ol class="rail">
+    <li><span class="bolt">1</span><h3>Walk the job</h3><p>Take photos and leave notes, scope by scope, the way your estimator already does.</p></li>
+    <li><span class="bolt">2</span><h3>The scope gets written</h3><p>AI turns them into a scope of work that leaves no room for “I thought that was included.”</p></li>
+    <li><span class="bolt">3</span><h3>The price gets tested</h3><p>AI models price the job blind, and a skeptical homeowner pushes back on the number.</p></li>
+    <li><span class="bolt">4</span><h3>You approve and send</h3><p>Review the draft, fix what needs fixing, and send it when you say go.</p></li>
+  </ol>
+</section>
+
+<style>
+.proof{background:var(--ink);color:var(--on-ink);padding:88px 0}
+.proof .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.proof p{color:var(--on-ink-muted);max-width:32em}
+.proof p + p{margin-top:18px}
+.proof p b{color:var(--on-ink);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px;padding-top:28px;border-top:1px solid rgba(255,255,255,0.18);list-style:none;padding-left:0}
+.facts strong{display:block;font-size:clamp(1.75rem,3vw,2.375rem);font-weight:700;letter-spacing:-0.035em;line-height:1.1;color:var(--plate);font-variant-numeric:tabular-nums}
+.facts span{display:block;margin-top:6px;font-size:0.9375rem;color:var(--on-ink-muted);line-height:1.4}
+@media (max-width:860px){.proof{padding:64px 0}.proof .cols{grid-template-columns:1fr;gap:24px}.facts{grid-template-columns:1fr;gap:20px;margin-top:40px}}
+</style>
+<section class="proof">
+  <div class="wrap">
+    <div class="cols">
+      <h2>We built it for our own company first.</h2>
+      <div>
+        <p>We run a home improvement company in Ocean Pines, Maryland. In 2026 we wrote <b>1,011 estimates at about 30 minutes each</b>. That was the 9 PM job.</p>
+        <p>Now the photos go in during the day, about 13 AI models price the job for under a dollar, and <b>the draft quote is waiting by 7:30 the next morning</b>. Two people still sign off before a client sees it.</p>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><strong>1,011</strong><span>estimates written in 2026</span></li>
+      <li><strong>7:30 AM</strong><span>when the next day’s drafts are ready</span></li>
+      <li><strong>$1M+</strong><span>of work signed in 2026, with a team of 8</span></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.access{padding:96px 0 88px}
+.access .cols{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.access .cols > div:first-child{position:sticky;top:32px}
+.access .lede{margin-top:20px}
+.access .fine{margin-top:20px;font-size:0.95rem;color:var(--muted);max-width:28em}
+.form-stack{display:flex;flex-direction:column;align-items:center;gap:10px}
+.card{width:calc(100% - 56px);background:var(--surface);border:1.5px solid var(--ink);border-radius:24px;padding:32px}
+.plate-bar{display:flex;align-items:center;justify-content:space-between;width:calc(100% - 28px);height:26px;padding:0 14px;border-radius:9px;background:var(--plate)}
+.plate-bar i{width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.base-bar{width:100%;height:26px;border-radius:9px;background:var(--ink)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field label,.group legend{font-size:0.9375rem;font-weight:600;line-height:1.3;padding:0}
+.field label small,.group legend small{font-weight:400;color:var(--muted);font-size:0.875rem}
+.field input,.field textarea{width:100%;min-height:52px;padding:0 16px;border:1.5px solid var(--field);border-radius:12px;background:var(--surface);color:var(--ink);font:400 1rem/1.4 var(--font)}
+.field textarea{min-height:104px;padding:14px 16px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:3px solid rgba(240,160,48,0.6);outline-offset:1px;border-color:var(--ink)}
+.field input[aria-invalid="true"]{border-color:#B3261E}
+.err{font-size:0.875rem;color:#B3261E;line-height:1.3}
+.group{margin:26px 0 0;padding:0;border:0;min-width:0}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.pill{position:relative;display:inline-flex}
+.pill input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pill span{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border:1.5px solid var(--field);border-radius:999px;background:var(--surface);font-size:0.9375rem;font-weight:500;line-height:1}
+.pill input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.pill input:focus-visible + span{outline:3px solid var(--plate);outline-offset:2px}
+.card .field.wide{margin-top:26px}
+.card .btn{width:100%;margin-top:28px}
+.status{margin-top:14px;font-size:0.9375rem;line-height:1.45;color:var(--muted)}
+.status[data-state="error"]{color:#B3261E}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done h3{font-size:1.5rem;font-weight:700}
+.done p{margin-top:10px;color:var(--muted)}
+@media (max-width:860px){.access{padding:64px 0}.access .cols{grid-template-columns:1fr;gap:36px}.access .cols > div:first-child{position:static}.card{width:calc(100% - 24px);padding:22px}.plate-bar{width:calc(100% - 12px)}.grid2{grid-template-columns:1fr}}
+</style>
+<section class="access" id="early-access">
+  <div class="wrap cols">
+    <div>
+      <h2>Get early access.</h2>
+      <p class="lede">We are opening Sillplate to a small group of home improvement companies first. Tell us about yours and we will reach out.</p>
+      <p class="fine">We will only email you about Sillplate. No newsletter and no sales calls you did not ask for.</p>
+    </div>
+    <div class="form-stack">
+      <form class="card" id="access-form" novalidate>
+        <div class="grid2">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+            <p class="err" id="err-name" hidden>Enter your name.</p>
+          </div>
+          <div class="field">
+            <label for="company">Company</label>
+            <input id="company" name="company" type="text" autocomplete="organization" required>
+            <p class="err" id="err-company" hidden>Enter your company name.</p>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+            <p class="err" id="err-email" hidden>Enter an email address we can reach you at.</p>
+          </div>
+          <div class="field">
+            <label for="phone">Phone <small>(optional)</small></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+          </div>
+        </div>
+
+        <fieldset class="group">
+          <legend>What kind of work do you do?</legend>
+          <div class="pills">
+            <label class="pill"><input type="radio" name="work" id="work-handyman" value="Handyman"><span>Handyman</span></label>
+            <label class="pill"><input type="radio" name="work" id="work-remodeling" value="Remodeling"><span>Remodeling</span></label>
+            <label class="pill"><input type="radio" name="work" id="work-painting" value="Painting"><span>Painting</span></label>
+            <label class="pill"><input type="radio" name="work" id="work-decks" value="Decks and exteriors"><span>Decks and exteriors</span></label>
+            <label class="pill"><input type="radio" name="work" id="work-roofing" value="Roofing and siding"><span>Roofing and siding</span></label>
+            <label class="pill"><input type="radio" name="work" id="work-other" value="Something else"><span>Something else</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>How big is your team?</legend>
+          <div class="pills">
+            <label class="pill"><input type="radio" name="team" id="team-1" value="Just me"><span>Just me</span></label>
+            <label class="pill"><input type="radio" name="team" id="team-2-5" value="2 to 5"><span>2 to 5</span></label>
+            <label class="pill"><input type="radio" name="team" id="team-6-15" value="6 to 15"><span>6 to 15</span></label>
+            <label class="pill"><input type="radio" name="team" id="team-16-50" value="16 to 50"><span>16 to 50</span></label>
+            <label class="pill"><input type="radio" name="team" id="team-50" value="Over 50"><span>Over 50</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>How many estimates do you send a month?</legend>
+          <div class="pills">
+            <label class="pill"><input type="radio" name="estimates" id="est-20" value="Under 20"><span>Under 20</span></label>
+            <label class="pill"><input type="radio" name="estimates" id="est-50" value="20 to 50"><span>20 to 50</span></label>
+            <label class="pill"><input type="radio" name="estimates" id="est-100" value="51 to 100"><span>51 to 100</span></label>
+            <label class="pill"><input type="radio" name="estimates" id="est-over" value="Over 100"><span>Over 100</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>What do you run on today? <small>Pick all that apply.</small></legend>
+          <div class="pills">
+            <label class="pill"><input type="checkbox" name="tools" id="tool-jobber" value="Jobber"><span>Jobber</span></label>
+            <label class="pill"><input type="checkbox" name="tools" id="tool-companycam" value="CompanyCam"><span>CompanyCam</span></label>
+            <label class="pill"><input type="checkbox" name="tools" id="tool-quickbooks" value="QuickBooks"><span>QuickBooks</span></label>
+            <label class="pill"><input type="checkbox" name="tools" id="tool-housecall" value="Housecall Pro"><span>Housecall Pro</span></label>
+            <label class="pill"><input type="checkbox" name="tools" id="tool-servicetitan" value="ServiceTitan"><span>ServiceTitan</span></label>
+            <label class="pill"><input type="checkbox" name="tools" id="tool-buildertrend" value="Buildertrend"><span>Buildertrend</span></label>
+            <label class="pill"><input type="checkbox" name="tools" id="tool-spreadsheets" value="Spreadsheets"><span>Spreadsheets</span></label>
+            <label class="pill"><input type="checkbox" name="tools" id="tool-paper" value="Pen and paper"><span>Pen and paper</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field wide">
+          <label for="headache">What eats your nights? <small>(optional)</small></label>
+          <textarea id="headache" name="headache" rows="3"></textarea>
+        </div>
+
+        <div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <button class="btn" type="submit" id="submit">Request early access</button>
+        <p class="status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="plate-bar" aria-hidden="true"><i></i><i></i></div>
+      <div class="base-bar" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.foot{border-top:1px solid var(--line);padding:32px 0 44px}
+.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.foot .brand{font-size:1.3rem}
+.foot .brand svg{width:36px}
+.foot p{font-size:0.9375rem;color:var(--muted)}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Sillplate, back to top">
+      <svg viewBox="0 0 132 89" aria-hidden="true"><rect x="36" y="0" width="60" height="21" rx="6" fill="#121A17"/><rect x="18" y="34" width="96" height="21" rx="6" fill="#F0A030"/><circle cx="30" cy="44.5" r="4.5" fill="#121A17"/><circle cx="102" cy="44.5" r="4.5" fill="#121A17"/><rect x="0" y="68" width="132" height="21" rx="6" fill="#121A17"/></svg>
+      <span>sillplate</span>
+    </a>
+    <p>The operating system for home improvement companies. Built in Ocean Pines, Maryland.</p>
+  </div>
+</footer>
+
+<script>
+// Early access requests go to a Google Form, which writes them to a Google Sheet.
+const FORM_ENDPOINT = "https://docs.google.com/forms/d/e/1FAIpQLSewRMA7-5twYe7Em9Oe6F1Ft7qgQZbNJ1ai34zW1KOXZmVfDw/formResponse";
+const ENTRY = {
+  name: "entry.1752538202",
+  company: "entry.1508276164",
+  email: "entry.674320535",
+  phone: "entry.895112248",
+  work: "entry.429765250",
+  team: "entry.1415519142",
+  estimates: "entry.840515541",
+  tools: "entry.870937858",
+  headache: "entry.1782533518"
+};
+
+const form = document.getElementById("access-form");
+const statusLine = document.getElementById("form-status");
+const required = [
+  ["name", v => v.trim().length > 0],
+  ["company", v => v.trim().length > 0],
+  ["email", v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())]
+];
+
+function check(id, ok) {
+  const input = document.getElementById(id);
+  const error = document.getElementById("err-" + id);
+  const valid = ok(input.value);
+  input.setAttribute("aria-invalid", valid ? "false" : "true");
+  if (valid) input.removeAttribute("aria-describedby"); else input.setAttribute("aria-describedby", "err-" + id);
+  error.hidden = valid;
+  return valid;
+}
+
+required.forEach(([id, ok]) => {
+  document.getElementById(id).addEventListener("blur", () => {
+    if (document.getElementById(id).getAttribute("aria-invalid") === "true") check(id, ok);
+  });
+});
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  statusLine.textContent = "";
+  statusLine.removeAttribute("data-state");
+  const failed = required.filter(([id, ok]) => !check(id, ok));
+  if (failed.length) {
+    document.getElementById(failed[0][0]).focus();
+    return;
+  }
+  const button = document.getElementById("submit");
+  button.disabled = true;
+  button.textContent = "Sending your request";
+  try {
+    const data = new FormData(form);
+    if (!data.get("website")) {
+      const body = new URLSearchParams();
+      for (const key of ["name", "company", "email", "phone", "work", "team", "estimates", "headache"]) {
+        body.append(ENTRY[key], String(data.get(key) || "").trim());
+      }
+      body.append(ENTRY.tools, data.getAll("tools").join(", "));
+      await fetch(FORM_ENDPOINT, { method: "POST", mode: "no-cors", body });
+    }
+    form.reset();
+    form.innerHTML = '<div class="done" tabindex="-1" id="done"><h3>Request received.</h3><p>Thank you. We will be in touch about early access.</p></div>';
+    document.getElementById("done").focus();
+  } catch (error) {
+    button.disabled = false;
+    button.textContent = "Request early access";
+    statusLine.dataset.state = "error";
+    statusLine.textContent = "Your request did not go through. Check your connection and try again.";
+  }
+});
+</script>
+</body>
+</html>
