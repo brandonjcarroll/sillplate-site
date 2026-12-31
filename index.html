@@ -144,11 +144,22 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
 .out{flex:1;display:flex;flex-direction:column;padding:20px 22px;border-radius:14px;background:var(--ink);color:var(--on-ink)}
 .out-tag{display:flex;justify-content:space-between;gap:12px;font-size:0.8125rem;font-weight:600;line-height:1.3;color:var(--on-ink-muted)}
 .out-tag b{font-weight:600;color:var(--plate)}
+.out [hidden]{display:none}
+.out div.out-tag{align-items:center;flex-wrap:wrap;gap:8px 12px}
+.out div.out-tag b{white-space:nowrap}
+.views{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,0.14)}
+.view{min-height:32px;padding:0 13px;border:0;border-radius:999px;background:transparent;color:var(--on-ink);font:600 0.8125rem/1 var(--font);cursor:pointer}
+.view[aria-pressed="true"]{background:var(--plate);color:var(--ink)}
+.out-stop{display:flex;align-items:baseline;gap:10px;margin-top:10px;font-size:1.125rem;font-weight:700;letter-spacing:-0.02em;line-height:1.25}
+.out-stop span{flex:none;font-size:0.8125rem;font-weight:600;letter-spacing:0;color:var(--on-ink-muted);font-variant-numeric:tabular-nums}
+.out-stop + dl{margin-top:8px}
+.out-stop.then{margin-top:0;padding-top:10px;border-top:1px solid rgba(255,255,255,0.16);font-size:0.9375rem;font-weight:600;color:var(--on-ink-muted)}
 .out-title{margin-top:12px;font-size:1.25rem;font-weight:700;letter-spacing:-0.02em;line-height:1.2}
 .out-say{margin-top:12px;padding:13px 16px;border-radius:16px 16px 16px 4px;background:var(--surface);color:var(--ink);font-size:0.9375rem;line-height:1.45}
 .out dl{margin:14px 0 0}
 .out dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid rgba(255,255,255,0.16);font-size:0.9375rem;line-height:1.35}
 .out dt{flex:none;color:var(--on-ink-muted)}
+.out dl div.sum dt,.out dl div.sum dd{color:var(--plate);font-weight:600}
 .out dd{margin:0;font-weight:600;text-align:right}
 .out table{width:100%;margin-top:12px;border-collapse:collapse;font-size:0.9375rem;line-height:1.35;font-variant-numeric:tabular-nums}
 .out th,.out td{padding:9px 0;border-top:1px solid rgba(255,255,255,0.16);font-weight:600;text-align:right;white-space:nowrap}
@@ -169,7 +180,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
 .reel-arrow svg{width:18px;height:18px}
 .reel-arrow:hover{background:var(--ink);color:var(--on-ink)}
 .reel-arrow[aria-disabled="true"]{border-color:var(--line);background:transparent;color:var(--field);cursor:default}
-.creed{margin-top:36px;max-width:46em;font-size:1.0625rem;line-height:1.55}
+.more{margin-top:36px;max-width:44em;font-size:1.1875rem;line-height:1.5;letter-spacing:-0.005em}
+.more b{font-weight:700}
+.creed{margin-top:16px;max-width:46em;font-size:1.0625rem;line-height:1.55;color:var(--muted)}
 .creed + .fine{margin-top:10px;max-width:52em;font-size:0.9375rem;color:var(--muted)}
 @media (max-width:1060px){.trio{gap:28px}.trio > div + div::before{left:-28px;width:28px}.case{padding:26px}.pick{padding:14px 14px 16px}.pick span{font-size:0.9375rem}}
 @media (max-width:860px){.connects{padding:52px 0}.connects-head{grid-template-columns:1fr;gap:18px}.cases{margin-top:32px}
@@ -185,8 +198,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
 .trio-label{margin-bottom:8px}
 .srcs{display:flex;flex-wrap:wrap;gap:6px}.srcs li{min-height:0;padding:9px 12px;border-radius:10px}.srcs b{font-size:0.875rem}.srcs span{display:none}
 .rig{padding:14px 16px 16px}.rig-mark{font-size:1.25rem}.rig ol{gap:10px;margin-top:16px}.rig li{font-size:0.9375rem}.rig-foot{padding-top:14px}
-.out{padding:16px}.out-title{font-size:1.125rem}.out dl div{padding:8px 0;font-size:0.875rem}.out table{font-size:0.875rem}.out th,.out td{padding:8px 0}.out td{padding-left:12px}.out-say{font-size:0.875rem}
-.reel-nav{margin-top:12px}.creed{margin-top:28px}}
+.out{padding:16px}.view{min-height:38px;padding:0 15px}.out-stop{font-size:1.0625rem}.out-stop.then{font-size:0.875rem}.out-title{font-size:1.125rem}.out dl div{padding:8px 0;font-size:0.875rem}.out table{font-size:0.875rem}.out th,.out td{padding:8px 0}.out td{padding-left:12px}.out-say{font-size:0.875rem}
+.reel-nav{margin-top:12px}.more{margin-top:28px;font-size:1.0625rem}.creed{margin-top:14px;font-size:1rem}}
 @media (max-width:360px){.picks{gap:4px}.pick{padding:0 3px}.pick b{font-size:0.8125rem}}
 </style>
 <section class="connects" id="connects">
@@ -254,7 +267,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
           <div class="case-top">
             <div>
               <h3><i>The quote went out.</i> <i>Then nothing.</i></h3>
-              <p class="case-sub">Nobody has time to remember who to chase. And a canned reminder reads like one.</p>
+              <p class="case-sub">What the customer asked for is sitting in a call and an email thread. The canned reminder that goes out mentions neither.</p>
             </div>
             <p class="case-state">On the build list</p>
           </div>
@@ -262,9 +275,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
             <div>
               <p class="trio-label">Sillplate reads</p>
               <ul class="srcs">
-                <li><b>What you quoted</b><span>the estimate in Jobber or any system</span></li>
-                <li><b>What was said</b><span>calls and texts in Quo, email</span></li>
-                <li><b>What they did</b><span>opened it, asked a question, went quiet</span></li>
+                <li><b>Calls and texts</b><span>Quo or any phone system</span></li>
+                <li><b>Email</b><span>Gmail, Outlook</span></li>
+                <li><b>The quote</b><span>Jobber or any system</span></li>
                 <li><b>Your calendar</b><span>the dates you can really start</span></li>
               </ul>
             </div>
@@ -273,23 +286,24 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
               <div class="rig">
                 <p class="rig-mark" aria-hidden="true"><i></i>sillplate<i></i></p>
                 <ol>
-                  <li>Spots who went quiet, and why.</li>
-                  <li>Writes what a person would write.</li>
-                  <li>Sends it at the right time.</li>
+                  <li>Reads the calls, texts and emails with that customer.</li>
+                  <li>Connects what they asked to what you quoted.</li>
+                  <li>Writes a follow up only that customer could get.</li>
                 </ol>
-                <p class="rig-foot">It runs on a playbook you approve.</p>
+                <p class="rig-foot">Then it sends itself, on a playbook you approve.</p>
               </div>
             </div>
             <div>
               <p class="trio-label">You get <span>(an example)</span></p>
               <div class="out">
                 <p class="out-tag"><b>Follow up text</b><span>Day 3, 9:10 AM</span></p>
-                <p class="out-say">Hi Dana, you asked Tuesday if we could start before the 15th. We can. Want us to hold the 12th for you?</p>
+                <p class="out-say">Hi Dana, on Tuesday’s call you asked about starting before the 15th. We can. And the railing will match the photo you emailed. Want us to hold the 12th?</p>
                 <dl>
-                  <div><dt>Why now</dt><dd>Opened twice, no reply</dd></div>
-                  <div><dt>Pulled from</dt><dd>Quote, call, calendar</dd></div>
+                  <div><dt>Quo call</dt><dd>Wants to start by the 15th</dd></div>
+                  <div><dt>Email</dt><dd>Sent a photo of the railing</dd></div>
+                  <div><dt>Jobber</dt><dd>Opened the quote twice</dd></div>
                 </dl>
-                <p class="out-foot">Goes out on the playbook you approved.</p>
+                <p class="out-foot">Written and sent on its own, on the playbook you approved.</p>
               </div>
             </div>
           </div>
@@ -307,8 +321,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
               <p class="trio-label">Sillplate reads</p>
               <ul class="srcs">
                 <li><b>Today’s schedule</b><span>Jobber or any system</span></li>
-                <li><b>The work order</b><span>the signed scope, without your prices</span></li>
-                <li><b>Site photos and notes</b><span>CompanyCam or any photo app</span></li>
+                <li><b>The work order</b><span>the scope and its notes</span></li>
+                <li><b>Address and phone</b><span>where to be and who to call</span></li>
                 <li><b>Who sees what</b><span>rules you set once</span></li>
               </ul>
             </div>
@@ -317,25 +331,34 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
               <div class="rig">
                 <p class="rig-mark" aria-hidden="true"><i></i>sillplate<i></i></p>
                 <ol>
-                  <li>Builds each person their own screen.</li>
-                  <li>Shows what they need and hides the rest.</li>
-                  <li>Files their photos and receipts to the job.</li>
+                  <li>Builds each person their day, and only today.</li>
+                  <li>Shows a sub the budget and a helper no money at all.</li>
+                  <li>Clears it when the day is done.</li>
                 </ol>
-                <p class="rig-foot">You change any screen in minutes.</p>
+                <p class="rig-foot">Nothing to learn. You change any screen in minutes.</p>
               </div>
             </div>
             <div>
               <p class="trio-label">You get <span>(an example)</span></p>
               <div class="out">
-                <p class="out-tag"><b>Today for Marcus</b><span>Thursday</span></p>
-                <p class="out-title">Deck boards and rail</p>
-                <dl>
-                  <div><dt>Start</dt><dd>8:00 AM, 42 Oak Lane</dd></div>
-                  <div><dt>Work order</dt><dd>6 tasks, 14 photos</dd></div>
-                  <div><dt>Receipts</dt><dd>Snap one, it files itself</dd></div>
-                  <div><dt>Pay</dt><dd>Hidden for hourly crew</dd></div>
+                <div class="out-tag"><b>Today</b>
+                  <span class="views" role="group" aria-label="Whose screen this is"><button type="button" class="view" data-view="sub" aria-pressed="true">Sub</button><button type="button" class="view" data-view="helper" aria-pressed="false">Helper</button></span>
+                </div>
+                <p class="out-stop"><span>8:00 AM</span>Deck boards and rail</p>
+                <dl data-for="sub">
+                  <div><dt>Address</dt><dd>42 Oak Lane</dd></div>
+                  <div><dt>Call</dt><dd>(410) 555-0142</dd></div>
+                  <div><dt>Notes</dt><dd>Replace 14 deck boards</dd></div>
+                  <div><dt>Labor, materials</dt><dd>$1,400, $600</dd></div>
                 </dl>
-                <p class="out-foot">Every screen is yours to set, person by person.</p>
+                <dl data-for="helper" hidden>
+                  <div><dt>Address</dt><dd>42 Oak Lane</dd></div>
+                  <div><dt>Call</dt><dd>(410) 555-0142</dd></div>
+                  <div><dt>Notes</dt><dd>Replace 14 deck boards</dd></div>
+                  <div><dt>Pay and prices</dt><dd>Not shown</dd></div>
+                </dl>
+                <p class="out-stop then"><span>1:30 PM</span>Storm door install</p>
+                <p class="out-foot">Shows today only. Tomorrow it is gone.</p>
               </div>
             </div>
           </div>
@@ -344,7 +367,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
           <div class="case-top">
             <div>
               <h3>You find out what a job made at tax time.</h3>
-              <p class="case-sub">The quote is in one app and payroll is in another. The receipts are in a truck. The bank has the truth.</p>
+              <p class="case-sub">The quote is in one app and payroll is in another. The receipts come from three suppliers under three job names. The bank has the truth.</p>
             </div>
             <p class="case-state">On the build list</p>
           </div>
@@ -354,7 +377,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
               <ul class="srcs">
                 <li><b>Quotes and invoices</b><span>Jobber, QuickBooks</span></li>
                 <li><b>What you paid people</b><span>payroll and sub invoices</span></li>
-                <li><b>What you bought</b><span>The Home Depot, supplier bills</span></li>
+                <li><b>Supplier receipts</b><span>The Home Depot, lumber yards, supply houses</span></li>
                 <li><b>What cleared</b><span>your bank feed</span></li>
               </ul>
             </div>
@@ -363,9 +386,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
               <div class="rig">
                 <p class="rig-mark" aria-hidden="true"><i></i>sillplate<i></i></p>
                 <ol>
-                  <li>Matches every cost to its job.</li>
-                  <li>Flags the jobs running over.</li>
-                  <li>Tracks margin by job and by kind of work.</li>
+                  <li>Maps every supplier, and every way the crew names a job.</li>
+                  <li>Knows Paul, Paul M and 123 Avenue are one job.</li>
+                  <li>Keeps a running margin on it, and flags it when it runs over.</li>
                 </ol>
                 <p class="rig-foot">You plan on real numbers.</p>
               </div>
@@ -373,17 +396,15 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
             <div>
               <p class="trio-label">You get <span>(an example)</span></p>
               <div class="out">
-                <p class="out-tag"><b>Job margin</b><span>This week</span></p>
-                <table>
-                  <thead><tr><th scope="col">Job</th><th scope="col">Billed</th><th scope="col">Margin</th></tr></thead>
-                  <tbody>
-                    <tr><th scope="row">Deck rebuild</th><td>$18,400</td><td>44%</td></tr>
-                    <tr><th scope="row">Bath repaint</th><td>$2,100</td><td>51%</td></tr>
-                    <tr class="low"><th scope="row">Kitchen drywall</th><td>$6,900</td><td>23%</td></tr>
-                  </tbody>
-                </table>
-                <p class="out-flag">Kitchen drywall ran $900 over on materials.</p>
-                <p class="out-foot">By kind of work: decks 41%, paint 49%, drywall 31%.</p>
+                <p class="out-tag"><b>Job costs</b><span>Matched this week</span></p>
+                <p class="out-title">Deck rebuild at 123 Avenue</p>
+                <dl>
+                  <div><dt>The Home Depot</dt><dd>“Paul” $612</dd></div>
+                  <div><dt>Lumber yard</dt><dd>“Paul M” $1,940</dd></div>
+                  <div><dt>Supply house</dt><dd>“123 Avenue” $388</dd></div>
+                  <div class="sum"><dt>All one job</dt><dd>44% margin so far</dd></div>
+                </dl>
+                <p class="out-foot">Three names on the receipts. One job in the books.</p>
               </div>
             </div>
           </div>
@@ -398,8 +419,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
         </div>
       </div>
     </div>
+    <p class="more"><b>This is only a preview.</b> Sillplate does much more than these four: leads answered in minutes, review requests at the right moment, a morning brief, work orders a sub can run with. If it means moving information between your tools, Sillplate can do it.</p>
     <p class="creed">AI does the typing. People make the calls. Nothing new reaches a customer until a person has signed off on it.</p>
-    <p class="fine">Estimates and stress tests run in our own company today. The rest is on the build list, with more behind it: leads answered in minutes, review requests at the right moment, a morning brief and work orders a sub can run with.</p>
+    <p class="fine">Estimates and stress tests run in our own company today. The rest is on the build list, and early access requests decide the order.</p>
   </div>
 </section>
 <script>
@@ -471,6 +493,17 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
   }, { passive: true });
   addEventListener("resize", () => requestAnimationFrame(() => { if (!moving) mark(nearest()); }));
   mark(nearest());
+
+  // In the crew example, the same day as a sub sees it and as a helper sees it.
+  root.querySelectorAll(".views").forEach((group) => {
+    const card = group.closest(".out");
+    group.addEventListener("click", (event) => {
+      const chosen = event.target.closest(".view");
+      if (!chosen) return;
+      group.querySelectorAll(".view").forEach((button) => button.setAttribute("aria-pressed", String(button === chosen)));
+      card.querySelectorAll("[data-for]").forEach((part) => { part.hidden = part.dataset.for !== chosen.dataset.view; });
+    });
+  });
 })();
 </script>
 <!-- flow:end -->
@@ -645,30 +678,65 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
             <p class="note" id="email-fix" hidden>Did you mean <button type="button" class="textlink" id="email-fix-button"></button>?</p>
           </div>
           <div class="field">
-            <label for="work">What kind of work do you do?</label>
+            <label for="work">Industry</label>
             <div class="select">
-              <select id="work" name="work" required>
-                <option value="" selected disabled hidden>Pick the main one</option>
-                <option>Handyman</option>
-                <option>Remodeling</option>
-                <option>New construction</option>
-                <option>Painting</option>
-                <option>Decks and exteriors</option>
-                <option>Roofing and siding</option>
-                <option>Flooring</option>
-                <option>HVAC</option>
-                <option>Plumbing</option>
-                <option>Electrical</option>
-                <option>Landscaping and lawn care</option>
+              <select id="work" name="work" autocomplete="off" required>
+                <option value="" selected disabled hidden>Select your industry</option>
+                <option>Appliance repair</option>
+                <option>Auto detailing</option>
+                <option>Carpentry</option>
+                <option>Carpet cleaning</option>
+                <option>Chimney sweep services</option>
                 <option>Cleaning</option>
+                <option>Commercial cleaning</option>
+                <option>Concrete</option>
+                <option>Construction</option>
+                <option>Demolition contractor</option>
+                <option>Dog walking</option>
+                <option>Drywall</option>
+                <option>Duct cleaning</option>
+                <option>Electrical contracting</option>
+                <option>Elevator services</option>
+                <option>Excavation</option>
+                <option>Fence services</option>
+                <option>Flooring</option>
+                <option>Garage door services</option>
+                <option>General contracting</option>
+                <option>Handyman</option>
+                <option>HVAC</option>
+                <option>Installation services</option>
+                <option>Irrigation services</option>
+                <option>Janitorial services</option>
+                <option>Junk removal</option>
+                <option>Landscaping</option>
+                <option>Lawn care</option>
+                <option>Locksmith services</option>
+                <option>Mechanical contracting</option>
+                <option>Painting</option>
+                <option>Paving</option>
+                <option>Pest control</option>
+                <option>Plumbing</option>
+                <option>Pool and spa services</option>
+                <option>Pooper scooper</option>
+                <option>Pressure washing</option>
+                <option>Property maintenance</option>
+                <option>Remodeling</option>
                 <option>Restoration</option>
-                <option>Something else</option>
+                <option>Roofing</option>
+                <option>Security and alarm</option>
+                <option>Septic</option>
+                <option>Snow removal</option>
+                <option>Tiling</option>
+                <option>Tree care</option>
+                <option>Well water services</option>
+                <option>Window cleaning</option>
+                <option>Other</option>
               </select>
             </div>
             <p class="err" id="err-work" hidden></p>
           </div>
           <div class="field" id="work-more" hidden>
-            <label for="work-other-text">What kind of work?</label>
+            <label for="work-other-text">What industry?</label>
             <input id="work-other-text" name="work_other" type="text" autocomplete="off" maxlength="80" enterkeyhint="next">
             <p class="err" id="err-work-other-text" hidden></p>
           </div>
@@ -707,8 +775,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
             <div class="chips" role="group" aria-labelledby="set-photos"><label class="chip"><input type="checkbox" name="tools" id="tool-companycam" value="CompanyCam"><span>CompanyCam</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-eagleview" value="EagleView"><span>EagleView</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-roofr" value="Roofr"><span>Roofr</span></label></div>
           </div>
           <div class="set">
-            <p class="set-name" id="set-paper">Spreadsheets and paper</p>
-            <div class="chips" role="group" aria-labelledby="set-paper"><label class="chip"><input type="checkbox" name="tools" id="tool-spreadsheets" value="Spreadsheets"><span>Spreadsheets</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-paper" value="Pen and paper"><span>Pen and paper</span></label></div>
+            <p class="set-name" id="set-books">Books and payments</p>
+            <div class="chips" role="group" aria-labelledby="set-books"><label class="chip"><input type="checkbox" name="tools" id="tool-quickbooks" value="QuickBooks"><span>QuickBooks</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-xero" value="Xero"><span>Xero</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-gusto" value="Gusto"><span>Gusto</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-square" value="Square"><span>Square</span></label></div>
           </div>
           <div class="field row">
             <label for="tools-named">Something else?</label>
@@ -720,20 +788,16 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
           <legend class="q" tabindex="-1" aria-describedby="count">What else do you run on?</legend>
           <p class="hint">Tap everything you use.</p>
           <div class="set">
-            <p class="set-name" id="set-books">Books and payments</p>
-            <div class="chips" role="group" aria-labelledby="set-books"><label class="chip"><input type="checkbox" name="tools" id="tool-quickbooks" value="QuickBooks"><span>QuickBooks</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-xero" value="Xero"><span>Xero</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-gusto" value="Gusto"><span>Gusto</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-square" value="Square"><span>Square</span></label></div>
-          </div>
-          <div class="set">
             <p class="set-name" id="set-phones">Phones, email and files</p>
             <div class="chips" role="group" aria-labelledby="set-phones"><label class="chip"><input type="checkbox" name="tools" id="tool-quo" value="Quo"><span>Quo (OpenPhone)</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-google" value="Google Workspace"><span>Google Workspace</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-microsoft" value="Microsoft 365"><span>Microsoft 365</span></label></div>
           </div>
           <div class="set">
-            <p class="set-name" id="set-leads">Leads and marketing</p>
-            <div class="chips" role="group" aria-labelledby="set-leads"><label class="chip"><input type="checkbox" name="tools" id="tool-thumbtack" value="Thumbtack"><span>Thumbtack</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-angi" value="Angi"><span>Angi</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-mailchimp" value="Mailchimp"><span>Mailchimp</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-wix" value="Wix"><span>Wix</span></label></div>
+            <p class="set-name" id="set-leads">Lead gen and marketing</p>
+            <div class="chips" role="group" aria-labelledby="set-leads"><label class="chip"><input type="checkbox" name="tools" id="tool-googleads" value="Google Ads"><span>Google Ads</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-lsa" value="Google Local Services Ads"><span>Google Local Services Ads</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-facebookads" value="Facebook Ads"><span>Facebook Ads</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-nextdoor" value="Nextdoor Ads"><span>Nextdoor Ads</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-thumbtack" value="Thumbtack"><span>Thumbtack</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-angi" value="Angi (HomeAdvisor)"><span>Angi (HomeAdvisor)</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-wix" value="Wix"><span>Wix</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-mailchimp" value="Mailchimp"><span>Mailchimp</span></label></div>
           </div>
           <div class="set">
             <p class="set-name" id="set-supplies">Supplies and automation</p>
-            <div class="chips" role="group" aria-labelledby="set-supplies"><label class="chip"><input type="checkbox" name="tools" id="tool-homedepot" value="The Home Depot"><span>The Home Depot</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-zapier" value="Zapier"><span>Zapier</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-make" value="Make"><span>Make</span></label></div>
+            <div class="chips" role="group" aria-labelledby="set-supplies"><label class="chip"><input type="checkbox" name="tools" id="tool-homedepot" value="The Home Depot"><span>The Home Depot</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-universal" value="Universal Supply"><span>Universal Supply</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-lansing" value="Lansing"><span>Lansing</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-qxo" value="QXO"><span>QXO</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-zapier" value="Zapier"><span>Zapier</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-make" value="Make"><span>Make</span></label></div>
           </div>
           <div class="field row">
             <label for="stack-named">Anything else?</label>
@@ -866,8 +930,8 @@ const FIELDS = [
   { id: "name", test: (v) => (v.match(/\p{L}/gu) || []).length >= 2 && !v.includes("@"), say: "Enter your name." },
   { id: "company", test: (v) => v.trim().length >= 2 && /[\p{L}\p{N}]/u.test(v), say: "Enter your company name." },
   { id: "email", test: validEmail, say: (v) => v.trim() ? "That is not a full email address. It should look like name@company.com." : "Enter your email address." },
-  { id: "work", test: (v) => v !== "", say: "Pick the kind of work you do." },
-  { id: "work-other-text", when: () => byId("work").value === "Something else", test: (v) => v.trim().length >= 2, say: "Tell us what kind of work you do." },
+  { id: "work", test: (v) => v !== "", say: "Select your industry." },
+  { id: "work-other-text", when: () => byId("work").value === "Other", test: (v) => v.trim().length >= 2, say: "Tell us your industry." },
   { id: "team", group: true, test: (v) => v !== "", say: "Pick your team size." },
   { id: "estimates", group: true, test: (v) => v !== "", say: "Pick a rough number." }
 ];
@@ -947,7 +1011,7 @@ byId("phone").addEventListener("blur", () => {
 });
 
 byId("work").addEventListener("change", () => {
-  const other = byId("work").value === "Something else";
+  const other = byId("work").value === "Other";
   byId("work-more").hidden = !other;
   if (!other) { byId("work-other-text").value = ""; check(FIELDS[4]); if (statusLine.textContent) tally(); }
 });
@@ -994,7 +1058,7 @@ function answers() {
     company: text(data, "company"),
     email: text(data, "email").toLowerCase(),
     phone: readPhone(text(data, "phone")) || "",
-    work: kind === "Something else" && text(data, "work_other") ? "Something else: " + text(data, "work_other") : kind,
+    work: kind === "Other" && text(data, "work_other") ? "Other: " + text(data, "work_other") : kind,
     team: text(data, "team"),
     estimates: text(data, "estimates"),
     tools: tools.join("; "),
@@ -1003,7 +1067,8 @@ function answers() {
   };
 }
 
-// Saves what there is so far. The first save puts the person on the list; later saves add their answers.
+// Saves what there is so far. The first save puts the person on the list. After that, every Next, a few seconds
+// of rest and leaving the page each save again, so nothing depends on reaching the Finish button.
 async function save(leaving) {
   const now = answers();
   const mark = JSON.stringify(now);
@@ -1014,8 +1079,14 @@ async function save(leaving) {
     if (navigator.sendBeacon && navigator.sendBeacon(FORM_ENDPOINT, body)) lastSaved = mark;
     return;
   }
-  await fetch(FORM_ENDPOINT, { method: "POST", mode: "no-cors", body });
-  lastSaved = mark;
+  const before = lastSaved;
+  lastSaved = mark;   // claimed now, so the same answers cannot be sent twice while this is on its way
+  try {
+    await fetch(FORM_ENDPOINT, { method: "POST", mode: "no-cors", body, keepalive: true });
+  } catch (error) {
+    if (lastSaved === mark) lastSaved = before;
+    throw error;
+  }
 }
 
 // If someone leaves partway through the questions, keep the answers they did give.
@@ -1162,7 +1233,9 @@ async function finish() {
 }
 
 function forward() {
-  if (STEPS[at] === "more") finish(); else turn(at + 1);
+  if (STEPS[at] === "more") { finish(); return; }
+  save(false).catch(() => {});   // each screen is saved as they leave it
+  turn(at + 1);
 }
 
 form.addEventListener("submit", (event) => {
@@ -1183,6 +1256,15 @@ form.querySelectorAll("[data-change]").forEach((button) => button.addEventListen
 
 form.addEventListener("change", labelButton);
 form.addEventListener("input", labelButton);
+
+// Answers left sitting are saved after a few seconds, in case the page is closed without another press.
+let resting = 0;
+function saveWhenResting() {
+  clearTimeout(resting);
+  if (at > 0 && at < STEPS.length - 1) resting = setTimeout(() => { save(false).catch(() => {}); }, 4000);
+}
+form.addEventListener("change", saveWhenResting);
+form.addEventListener("input", saveWhenResting);
 
 // On a phone, keep the early access button within reach between the hero and the form.
 const dock = byId("dock");
