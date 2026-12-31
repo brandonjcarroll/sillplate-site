@@ -57,14 +57,14 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
   </a>
   <nav aria-label="On this page">
     <a href="#connects">What it does</a>
-    <a href="#how-a-job-runs">How it runs</a>
     <a href="#works-with">Works with</a>
+    <a href="#story">Our story</a>
   </nav>
   <a class="btn" href="#early-access">Get early access</a>
 </header>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);gap:56px;align-items:center;padding:48px 0 88px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);gap:56px;align-items:center;padding:44px 0 76px}
 .hero h1{font-size:clamp(2.5rem,5.4vw,4.5rem);font-weight:700;line-height:1.03;letter-spacing:-0.04em}
 .hero .lede{margin-top:24px}
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:32px}
@@ -81,7 +81,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
 .layer-plate div{display:flex;flex-direction:column;gap:2px}
 .layer-plate strong{font-size:1.7rem;font-weight:700;letter-spacing:-0.04em;line-height:1}
 .layer-plate i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--ink)}
-@media (max-width:860px){.hero{grid-template-columns:1fr;gap:44px;padding:28px 0 64px}.stack{margin-inline:auto}.hero-actions{flex-direction:column;align-items:stretch;gap:6px}.hero-actions .btn{width:100%}.hero-actions a.more{display:inline-flex;align-items:center;align-self:center;min-height:44px}}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:36px;padding:24px 0 52px}.stack{margin-inline:auto}.hero-actions{flex-direction:column;align-items:stretch;gap:6px}.hero-actions .btn{width:100%}.hero-actions a.more{display:inline-flex;align-items:center;align-self:center;min-height:44px}}
 </style>
 <main>
 <section class="wrap hero">
@@ -101,220 +101,411 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
   </div>
 </section>
 
-<style>
-.name{border-top:1px solid var(--line);padding:88px 0}
-.name .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
-.name p{margin-top:20px;max-width:30em}
-.rot{list-style:none;padding:0;border-bottom:1px solid var(--line)}
-.rot li{display:flex;gap:16px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);font-size:1.25rem;font-weight:500;line-height:1.35;letter-spacing:-0.015em}
-.rot li::before{content:"";flex:none;width:9px;height:9px;background:var(--plate);transform:translateY(-2px)}
-.rot-after{margin-top:20px;color:var(--muted)}
-@media (max-width:860px){.name{padding:64px 0}.name .cols{grid-template-columns:1fr;gap:36px}}
-</style>
-<section class="name">
-  <div class="wrap cols">
-    <div>
-      <h2>Every contractor knows what a sill plate is.</h2>
-      <p>It is the board the whole frame sits on. When it rots, everything above it fails, and nobody sees it until the floor goes soft.</p>
-      <p>Your company has one too. It is the information under every estimate, schedule and invoice. In most companies it looks like this.</p>
-    </div>
-    <div>
-      <ul class="rot">
-        <li>Notes in a text thread.</li>
-        <li>Photos in three apps.</li>
-        <li>A spreadsheet nobody has touched since August.</li>
-        <li>A number the estimator remembers one way and you remember another.</li>
-      </ul>
-      <p class="rot-after">Everything above it looks fine until a job goes wrong.</p>
-    </div>
-  </div>
-</section>
-
 <!-- flow:start -->
 <style>
-.connects{border-top:1px solid var(--line);padding:88px 0 96px}
+.connects{border-top:1px solid var(--line);padding:76px 0 72px}
 .connects-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
-.flow{margin:56px 0 0}
-.flow svg{display:block;width:100%;height:auto;overflow:visible}
-.flow .narrow{display:none;max-width:440px;margin-inline:auto}
-.flow text{font-family:var(--font)}
-.f-head{font-size:13px;font-weight:600;fill:var(--muted)}
-.f-in path{fill:none;stroke:var(--field);stroke-width:1.5}
-.f-out path{fill:none;stroke:var(--ink);stroke-width:1.75}
-.f-dot{fill:var(--plate);stroke:var(--ink);stroke-width:1}
-.f-tool rect{fill:var(--surface);stroke:var(--field);stroke-width:1.5}
-.f-tool .t{font-size:14.5px;font-weight:600;fill:var(--ink)}
-.f-tool .s{font-size:12.5px;fill:var(--muted)}
-.f-spot rect{fill:var(--ink)}
-.f-spot .t{font-size:15.5px;font-weight:700;letter-spacing:-0.01em;fill:var(--on-ink)}
-.f-spot .s{font-size:12.5px;fill:var(--on-ink-muted)}
-.f-plate rect{fill:var(--plate)}
-.f-plate circle{fill:var(--ink)}
-.f-plate .w{font-size:27px;font-weight:700;letter-spacing:-0.035em;fill:var(--ink);text-anchor:middle}
-.f-plate .s{font-size:12.5px;font-weight:500;fill:var(--ink);text-anchor:middle}
-.f-verbs{font-size:13.5px;font-weight:600;fill:var(--ink);text-anchor:middle}
-.f-pin-in{fill:var(--field)}
-.f-pin-out{fill:var(--plate);stroke:var(--ink);stroke-width:1.5}
-.narrow .f-tool .t{font-size:13px}
-.narrow .f-spot .t{font-size:14.5px}
-.narrow .f-spot .s{font-size:12px}
-.narrow .f-plate .w{font-size:23px}
-.narrow .f-plate .s{font-size:11.5px}
-.narrow .f-verbs{font-size:12.5px}
-.narrow .f-head{font-size:12.5px}
-.outs-title{margin-top:72px;font-size:1.5rem;font-weight:700}
-.outs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px;margin:26px 0 0;padding:0;list-style:none;border-bottom:1px solid var(--line)}
-.outs li{padding:22px 0 24px;border-top:1px solid var(--line)}
-.outs h4{margin:0;font-size:1.125rem;font-weight:700;letter-spacing:-0.02em;line-height:1.25}
-.outs p{margin-top:8px;font-size:1rem;line-height:1.5;color:var(--muted)}
-.creed{margin-top:28px;max-width:46em;font-size:1.0625rem;line-height:1.55}
-.creed + .fine{margin-top:10px;max-width:50em;font-size:0.9375rem;color:var(--muted)}
-@media (max-width:960px){.flow .wide{display:none}.flow .narrow{display:block}}
-@media (max-width:860px){.connects{padding:64px 0}.connects-head{grid-template-columns:1fr;gap:20px}.flow{margin-top:36px}.outs-title{margin-top:52px;font-size:1.3125rem}.outs{grid-template-columns:1fr}.outs li{padding:18px 0 20px}}
-@media (prefers-reduced-motion:reduce){.f-dot{display:none}}
+.cases{margin-top:48px}
+.cases-cue{font-size:1.0625rem;font-weight:600;letter-spacing:-0.01em}
+.picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.pick{display:block;padding:15px 18px 17px;border:1.5px solid var(--line);border-radius:16px;color:var(--ink);text-decoration:none;cursor:pointer}
+.pick b{display:block;font-size:0.8125rem;font-weight:600;line-height:1.2;color:var(--muted)}
+.pick span{display:block;margin-top:8px;font-size:1rem;font-weight:600;line-height:1.3;letter-spacing:-0.015em;text-wrap:balance}
+.pick span i,.case h3 i{font-style:normal;white-space:nowrap}
+.pick:hover{border-color:var(--ink)}
+.pick[aria-current="true"]{border-color:var(--ink);background:var(--ink);color:var(--on-ink)}
+.pick[aria-current="true"] b{color:var(--plate)}
+.reel{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:100%;gap:24px;margin-top:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.reel:focus-visible{outline:3px solid var(--plate);outline-offset:3px;border-radius:22px}
+.case{position:relative;display:flex;flex-direction:column;min-width:0;padding:30px 32px 32px;border:1.5px solid var(--line);border-radius:22px;background:var(--surface);scroll-snap-align:start;scroll-snap-stop:always}
+.case h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.case-top{display:flex;justify-content:space-between;align-items:flex-start;gap:32px}
+.case-sub{max-width:36em;font-size:1.0625rem;line-height:1.5}
+.case-state{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 14px;border:1.5px solid var(--field);border-radius:999px;font-size:0.8125rem;font-weight:600;line-height:1;white-space:nowrap}
+.case-state.on{border-color:var(--ink);background:var(--ink);color:var(--on-ink)}
+.case-state.on::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--plate)}
+.trio{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:40px;margin-top:26px}
+.trio > div{position:relative;display:flex;flex-direction:column;min-width:0}
+.trio > div + div::before{content:"";position:absolute;left:-40px;top:calc(50% + 14px);width:40px;height:2px;background:var(--ink)}
+.trio > div + div::after{content:"";position:absolute;left:-6px;top:calc(50% + 9px);width:12px;height:12px;border:2px solid var(--ink);border-radius:50%;background:var(--surface)}
+.trio-label{margin-bottom:10px;font-size:0.8125rem;font-weight:600;line-height:1.4;color:var(--muted)}
+.trio-label span{font-weight:500}
+.srcs{flex:1;display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.srcs li{display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:62px;padding:10px 16px;border-radius:12px;background:var(--ground)}
+.srcs b{font-size:1rem;font-weight:600;line-height:1.25;letter-spacing:-0.01em}
+.srcs span{font-size:0.8125rem;line-height:1.3;color:var(--muted)}
+.rig{flex:1;display:flex;flex-direction:column;padding:18px 20px 20px;border-radius:14px;background:var(--plate);color:var(--ink)}
+.rig-mark{display:flex;align-items:center;justify-content:space-between;font-size:1.375rem;font-weight:700;letter-spacing:-0.035em;line-height:1}
+.rig-mark i{width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.rig ol{display:grid;gap:14px;margin:22px 0 0;padding:0;list-style:none;counter-reset:rig}
+.rig li{position:relative;padding-left:36px;font-size:1rem;font-weight:500;line-height:1.35;counter-increment:rig}
+.rig li::before{content:counter(rig);position:absolute;left:0;top:-1px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--on-ink);font-size:0.75rem;font-weight:700;line-height:1}
+.rig-foot{margin-top:auto;padding-top:20px;font-size:0.9375rem;font-weight:700;line-height:1.35}
+.out{flex:1;display:flex;flex-direction:column;padding:20px 22px;border-radius:14px;background:var(--ink);color:var(--on-ink)}
+.out-tag{display:flex;justify-content:space-between;gap:12px;font-size:0.8125rem;font-weight:600;line-height:1.3;color:var(--on-ink-muted)}
+.out-tag b{font-weight:600;color:var(--plate)}
+.out-title{margin-top:12px;font-size:1.25rem;font-weight:700;letter-spacing:-0.02em;line-height:1.2}
+.out-say{margin-top:12px;padding:13px 16px;border-radius:16px 16px 16px 4px;background:var(--surface);color:var(--ink);font-size:0.9375rem;line-height:1.45}
+.out dl{margin:14px 0 0}
+.out dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid rgba(255,255,255,0.16);font-size:0.9375rem;line-height:1.35}
+.out dt{flex:none;color:var(--on-ink-muted)}
+.out dd{margin:0;font-weight:600;text-align:right}
+.out table{width:100%;margin-top:12px;border-collapse:collapse;font-size:0.9375rem;line-height:1.35;font-variant-numeric:tabular-nums}
+.out th,.out td{padding:9px 0;border-top:1px solid rgba(255,255,255,0.16);font-weight:600;text-align:right;white-space:nowrap}
+.out td{padding-left:16px}
+.out th:first-child{text-align:left;font-weight:500;white-space:normal}
+.out thead th{padding:0 0 8px;border-top:0;font-size:0.75rem;font-weight:600;color:var(--on-ink-muted)}
+.out thead th + th{padding-left:16px}
+.out tr.low td:last-child{color:var(--plate)}
+.out-flag{position:relative;margin-top:10px;padding-left:16px;font-size:0.875rem;line-height:1.4}
+.out-flag::before{content:"";position:absolute;left:0;top:0.45em;width:8px;height:8px;border-radius:50%;background:var(--plate)}
+.out-foot{margin-top:auto;padding-top:14px;font-size:0.8125rem;line-height:1.4;color:var(--on-ink-muted)}
+.reel-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px}
+.reel-dots{display:flex;gap:6px}
+.reel-dots i{width:32px;height:6px;border-radius:3px;background:var(--line)}
+.reel-dots i.on{background:var(--plate)}
+.reel-arrows{display:flex;gap:8px}
+.reel-arrow{display:grid;place-items:center;width:48px;height:48px;padding:0;border:1.5px solid var(--ink);border-radius:50%;background:transparent;color:var(--ink);cursor:pointer}
+.reel-arrow svg{width:18px;height:18px}
+.reel-arrow:hover{background:var(--ink);color:var(--on-ink)}
+.reel-arrow[aria-disabled="true"]{border-color:var(--line);background:transparent;color:var(--field);cursor:default}
+.creed{margin-top:36px;max-width:46em;font-size:1.0625rem;line-height:1.55}
+.creed + .fine{margin-top:10px;max-width:52em;font-size:0.9375rem;color:var(--muted)}
+@media (max-width:1060px){.trio{gap:28px}.trio > div + div::before{left:-28px;width:28px}.case{padding:26px}.pick{padding:14px 14px 16px}.pick span{font-size:0.9375rem}}
+@media (max-width:860px){.connects{padding:52px 0}.connects-head{grid-template-columns:1fr;gap:18px}.cases{margin-top:32px}
+.picks{display:flex;gap:6px;margin-top:12px}.pick{flex:1 1 auto;display:grid;place-items:center;min-height:46px;padding:0 6px;border-radius:999px;text-align:center}.pick b{font-size:0.9375rem;color:inherit}.pick span{display:none}.pick[aria-current="true"] b{color:var(--on-ink)}
+.reel{grid-auto-columns:calc(100% - 16px);gap:10px;margin-top:12px;margin-inline:-24px;padding-inline:24px;scroll-padding-inline:24px}
+.case{padding:20px 18px 18px;border-radius:20px}
+.case h3{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;font-size:1.375rem;font-weight:700;line-height:1.2;letter-spacing:-0.025em}
+.case-top{flex-direction:column;gap:12px}.case-sub{margin-top:10px;font-size:0.9375rem;color:var(--muted)}.case-state{max-width:100%;padding:8px 14px;line-height:1.25;white-space:normal}
+.trio{grid-template-columns:1fr;gap:22px;margin-top:18px}
+.trio > div + div::before{left:calc(50% - 1px);top:-22px;width:2px;height:22px}
+.trio > div + div::after{left:calc(50% - 6px);top:-6px}
+.trio > div + div .trio-label{margin-top:4px}
+.trio-label{margin-bottom:8px}
+.srcs{display:flex;flex-wrap:wrap;gap:6px}.srcs li{min-height:0;padding:9px 12px;border-radius:10px}.srcs b{font-size:0.875rem}.srcs span{display:none}
+.rig{padding:14px 16px 16px}.rig-mark{font-size:1.25rem}.rig ol{gap:10px;margin-top:16px}.rig li{font-size:0.9375rem}.rig-foot{padding-top:14px}
+.out{padding:16px}.out-title{font-size:1.125rem}.out dl div{padding:8px 0;font-size:0.875rem}.out table{font-size:0.875rem}.out th,.out td{padding:8px 0}.out td{padding-left:12px}.out-say{font-size:0.875rem}
+.reel-nav{margin-top:12px}.creed{margin-top:28px}}
+@media (max-width:360px){.picks{gap:4px}.pick{padding:0 3px}.pick b{font-size:0.8125rem}}
 </style>
 <section class="connects" id="connects">
   <div class="wrap">
     <div class="connects-head">
-      <h2>Every tool in.<br>Finished work out.</h2>
-      <p class="lede">The photos, texts, numbers and payments you already have are enough to price a job, chase a quote and track a margin. They are just scattered across a dozen apps. Sillplate reads all of them and hands back the finished thing.</p>
+      <h2>Every contractor knows what a sill plate is.</h2>
+      <p class="lede">It is the board the whole frame sits on. When it rots, everything above it fails, and nobody sees it until the floor goes soft. Your company has one too: the information under every estimate, schedule and invoice.</p>
     </div>
-    <figure class="flow">
-      <p class="sr">Diagram. Six kinds of tools feed Sillplate: jobs and customers; photos and measurements; books and payments; phones, email and files; leads and marketing; and supplies and automation. Sillplate reads everything, does the work and waits for your yes. What comes out is finished work: estimates priced to win; every price stress tested; follow up that runs itself; one screen for the crew; margin on every job; leads answered in minutes.</p>
-<svg class="wide" viewBox="0 0 1120 472" aria-hidden="true" focusable="false">
-<text class="f-head" x="0" y="22">Goes in from the tools you run</text><text class="f-head" x="808" y="22">Comes out as finished work</text>
-<g class="f-in"><path d="M280,74 C344,74 344,236.5 414,236.5"/><path d="M280,146 C344,146 344,243.5 414,243.5"/><path d="M280,218 C344,218 344,250.5 414,250.5"/><path d="M280,290 C344,290 344,257.5 414,257.5"/><path d="M280,362 C344,362 344,264.5 414,264.5"/><path d="M280,434 C344,434 344,271.5 414,271.5"/></g>
-<g class="f-out"><path d="M674,236.5 C744,236.5 744,74 808,74"/><path d="M674,243.5 C744,243.5 744,146 808,146"/><path d="M674,250.5 C744,250.5 744,218 808,218"/><path d="M674,257.5 C744,257.5 744,290 808,290"/><path d="M674,264.5 C744,264.5 744,362 808,362"/><path d="M674,271.5 C744,271.5 744,434 808,434"/></g>
-<g><circle class="f-dot" r="3.5"><animateMotion dur="2.6s" begin="-0s" repeatCount="indefinite" path="M280,74 C344,74 344,236.5 414,236.5"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="2.6s" begin="-0.4s" repeatCount="indefinite" path="M280,146 C344,146 344,243.5 414,243.5"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="2.6s" begin="-0.9s" repeatCount="indefinite" path="M280,218 C344,218 344,250.5 414,250.5"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="2.6s" begin="-1.3s" repeatCount="indefinite" path="M280,290 C344,290 344,257.5 414,257.5"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="2.6s" begin="-1.7s" repeatCount="indefinite" path="M280,362 C344,362 344,264.5 414,264.5"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="2.6s" begin="-2.1s" repeatCount="indefinite" path="M280,434 C344,434 344,271.5 414,271.5"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="2.6s" begin="-1.3s" repeatCount="indefinite" path="M674,236.5 C744,236.5 744,74 808,74"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="2.6s" begin="-1.7s" repeatCount="indefinite" path="M674,243.5 C744,243.5 744,146 808,146"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="2.6s" begin="-2.2s" repeatCount="indefinite" path="M674,250.5 C744,250.5 744,218 808,218"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="2.6s" begin="-2.6s" repeatCount="indefinite" path="M674,257.5 C744,257.5 744,290 808,290"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="2.6s" begin="-3s" repeatCount="indefinite" path="M674,264.5 C744,264.5 744,362 808,362"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="2.6s" begin="-3.5s" repeatCount="indefinite" path="M674,271.5 C744,271.5 744,434 808,434"/></circle></g>
-<g class="f-tool"><rect x="0.75" y="44" width="278.5" height="60" rx="12"/><text class="t" x="18" y="70">Jobs and customers</text><text class="s" x="18" y="89">requests, quotes, visits</text></g>
-<g class="f-tool"><rect x="0.75" y="116" width="278.5" height="60" rx="12"/><text class="t" x="18" y="142">Photos and measurements</text><text class="s" x="18" y="161">site photos, notes, roof reports</text></g>
-<g class="f-tool"><rect x="0.75" y="188" width="278.5" height="60" rx="12"/><text class="t" x="18" y="214">Books and payments</text><text class="s" x="18" y="233">payments, bills, payroll</text></g>
-<g class="f-tool"><rect x="0.75" y="260" width="278.5" height="60" rx="12"/><text class="t" x="18" y="286">Phones, email and files</text><text class="s" x="18" y="305">calls, texts, emails</text></g>
-<g class="f-tool"><rect x="0.75" y="332" width="278.5" height="60" rx="12"/><text class="t" x="18" y="358">Leads and marketing</text><text class="s" x="18" y="377">new leads, reviews</text></g>
-<g class="f-tool"><rect x="0.75" y="404" width="278.5" height="60" rx="12"/><text class="t" x="18" y="430">Supplies and automation</text><text class="s" x="18" y="449">purchases, anything else you wire in</text></g>
-<g class="f-plate"><rect x="408" y="210" width="272" height="88" rx="14"/><circle cx="436" cy="254" r="9"/><circle cx="652" cy="254" r="9"/><text class="w" x="544" y="251">sillplate</text><text class="s" x="544" y="273">One clean source of truth</text></g>
-<text class="f-verbs" x="544" y="328">Reads everything. Does the work.</text><text class="f-verbs" x="544" y="348">Waits for your yes.</text>
-<g class="f-spot"><rect x="808" y="44" width="312" height="60" rx="12"/><text class="t" x="832" y="70">Estimates priced to win</text><text class="s" x="832" y="89">fast, accurate, built to close</text></g>
-<g class="f-spot"><rect x="808" y="116" width="312" height="60" rx="12"/><text class="t" x="832" y="142">Every price stress tested</text><text class="s" x="832" y="161">an AI plays the tough homeowner</text></g>
-<g class="f-spot"><rect x="808" y="188" width="312" height="60" rx="12"/><text class="t" x="832" y="214">Follow up that runs itself</text><text class="s" x="832" y="233">the right message at the right time</text></g>
-<g class="f-spot"><rect x="808" y="260" width="312" height="60" rx="12"/><text class="t" x="832" y="286">One screen for the crew</text><text class="s" x="832" y="305">schedule, work order, receipts</text></g>
-<g class="f-spot"><rect x="808" y="332" width="312" height="60" rx="12"/><text class="t" x="832" y="358">Margin on every job</text><text class="s" x="832" y="377">job costs, bank feed, receipts</text></g>
-<g class="f-spot"><rect x="808" y="404" width="312" height="60" rx="12"/><text class="t" x="832" y="430">Leads answered in minutes</text><text class="s" x="832" y="449">a reply drafted from the request</text></g>
-<g><circle class="f-pin-in" cx="280" cy="74" r="3.5"/><circle class="f-pin-in" cx="280" cy="146" r="3.5"/><circle class="f-pin-in" cx="280" cy="218" r="3.5"/><circle class="f-pin-in" cx="280" cy="290" r="3.5"/><circle class="f-pin-in" cx="280" cy="362" r="3.5"/><circle class="f-pin-in" cx="280" cy="434" r="3.5"/><circle class="f-pin-out" cx="808" cy="74" r="5"/><circle class="f-pin-out" cx="808" cy="146" r="5"/><circle class="f-pin-out" cx="808" cy="218" r="5"/><circle class="f-pin-out" cx="808" cy="290" r="5"/><circle class="f-pin-out" cx="808" cy="362" r="5"/><circle class="f-pin-out" cx="808" cy="434" r="5"/></g>
-</svg>
-<svg class="narrow" viewBox="0 0 342 782" aria-hidden="true" focusable="false">
-<text class="f-head" x="16" y="14">Goes in from the tools you run</text>
-<g class="f-in"><path d="M6,59 V208 C6,222 26,216 26,234"/><path d="M336,59 V208 C336,222 316,216 316,234"/><path d="M16,53 H12 Q6,53 6,59"/><path d="M326,53 H330 Q336,53 336,59"/><path d="M16,115 H12 Q6,115 6,121"/><path d="M326,115 H330 Q336,115 336,121"/><path d="M16,177 H12 Q6,177 6,183"/><path d="M326,177 H330 Q336,177 336,183"/></g>
-<g class="f-out"><path d="M26,290 C26,308 6,302 6,320 V741 Q6,747 12,747 H18"/><path d="M6,411 Q6,417 12,417 H18"/><path d="M6,477 Q6,483 12,483 H18"/><path d="M6,543 Q6,549 12,549 H18"/><path d="M6,609 Q6,615 12,615 H18"/><path d="M6,675 Q6,681 12,681 H18"/></g>
-<g><circle class="f-dot" r="3.5"><animateMotion dur="3.1s" begin="-0s" repeatCount="indefinite" path="M16,53 H12 Q6,53 6,59 V208 C6,222 26,216 26,234"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="3.1s" begin="-0.4s" repeatCount="indefinite" path="M326,53 H330 Q336,53 336,59 V208 C336,222 316,216 316,234"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="2.1s" begin="-0.7s" repeatCount="indefinite" path="M16,115 H12 Q6,115 6,121 V208 C6,222 26,216 26,234"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="2.1s" begin="-1.1s" repeatCount="indefinite" path="M326,115 H330 Q336,115 336,121 V208 C336,222 316,216 316,234"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="1.1s" begin="-1.5s" repeatCount="indefinite" path="M16,177 H12 Q6,177 6,183 V208 C6,222 26,216 26,234"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="1.1s" begin="-1.9s" repeatCount="indefinite" path="M326,177 H330 Q336,177 336,183 V208 C336,222 316,216 316,234"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="2.5s" begin="-0.9s" repeatCount="indefinite" path="M26,290 C26,308 6,302 6,320 V411 Q6,417 12,417 H18"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="3.5s" begin="-1.6s" repeatCount="indefinite" path="M26,290 C26,308 6,302 6,320 V477 Q6,483 12,483 H18"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="4.6s" begin="-2.3s" repeatCount="indefinite" path="M26,290 C26,308 6,302 6,320 V543 Q6,549 12,549 H18"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="5.7s" begin="-3s" repeatCount="indefinite" path="M26,290 C26,308 6,302 6,320 V609 Q6,615 12,615 H18"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="6.7s" begin="-3.7s" repeatCount="indefinite" path="M26,290 C26,308 6,302 6,320 V675 Q6,681 12,681 H18"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="7.8s" begin="-4.4s" repeatCount="indefinite" path="M26,290 C26,308 6,302 6,320 V741 Q6,747 12,747 H18"/></circle></g>
-<g class="f-tool"><rect x="16.8" y="26" width="147.5" height="54" rx="11"/><text class="t" x="29" y="49">Jobs and</text><text class="t" x="29" y="66">customers</text></g>
-<g class="f-tool"><rect x="177.8" y="26" width="147.5" height="54" rx="11"/><text class="t" x="190" y="49">Photos and</text><text class="t" x="190" y="66">measurements</text></g>
-<g class="f-tool"><rect x="16.8" y="88" width="147.5" height="54" rx="11"/><text class="t" x="29" y="111">Books and</text><text class="t" x="29" y="128">payments</text></g>
-<g class="f-tool"><rect x="177.8" y="88" width="147.5" height="54" rx="11"/><text class="t" x="190" y="111">Phones, email</text><text class="t" x="190" y="128">and files</text></g>
-<g class="f-tool"><rect x="16.8" y="150" width="147.5" height="54" rx="11"/><text class="t" x="29" y="173">Leads and</text><text class="t" x="29" y="190">marketing</text></g>
-<g class="f-tool"><rect x="177.8" y="150" width="147.5" height="54" rx="11"/><text class="t" x="190" y="173">Supplies and</text><text class="t" x="190" y="190">automation</text></g>
-<g class="f-plate"><rect x="0" y="230" width="342" height="64" rx="13"/><circle cx="26" cy="262" r="7"/><circle cx="316" cy="262" r="7"/><text class="w" x="171" y="260">sillplate</text><text class="s" x="171" y="278">One clean source of truth</text></g>
-<text class="f-verbs" x="171" y="320">Reads everything. Does the work.</text><text class="f-verbs" x="171" y="338">Waits for your yes.</text>
-<text class="f-head" x="18" y="374">Comes out as finished work</text>
-<g class="f-spot"><rect x="18" y="388" width="324" height="58" rx="12"/><text class="t" x="38" y="413">Estimates priced to win</text><text class="s" x="38" y="431">fast, accurate, built to close</text></g>
-<g class="f-spot"><rect x="18" y="454" width="324" height="58" rx="12"/><text class="t" x="38" y="479">Every price stress tested</text><text class="s" x="38" y="497">an AI plays the tough homeowner</text></g>
-<g class="f-spot"><rect x="18" y="520" width="324" height="58" rx="12"/><text class="t" x="38" y="545">Follow up that runs itself</text><text class="s" x="38" y="563">the right message at the right time</text></g>
-<g class="f-spot"><rect x="18" y="586" width="324" height="58" rx="12"/><text class="t" x="38" y="611">One screen for the crew</text><text class="s" x="38" y="629">schedule, work order, receipts</text></g>
-<g class="f-spot"><rect x="18" y="652" width="324" height="58" rx="12"/><text class="t" x="38" y="677">Margin on every job</text><text class="s" x="38" y="695">job costs, bank feed, receipts</text></g>
-<g class="f-spot"><rect x="18" y="718" width="324" height="58" rx="12"/><text class="t" x="38" y="743">Leads answered in minutes</text><text class="s" x="38" y="761">a reply drafted from the request</text></g>
-<g><circle class="f-pin-in" cx="16" cy="53" r="3"/><circle class="f-pin-in" cx="326" cy="53" r="3"/><circle class="f-pin-in" cx="16" cy="115" r="3"/><circle class="f-pin-in" cx="326" cy="115" r="3"/><circle class="f-pin-in" cx="16" cy="177" r="3"/><circle class="f-pin-in" cx="326" cy="177" r="3"/><circle class="f-pin-out" cx="18" cy="417" r="4.5"/><circle class="f-pin-out" cx="18" cy="483" r="4.5"/><circle class="f-pin-out" cx="18" cy="549" r="4.5"/><circle class="f-pin-out" cx="18" cy="615" r="4.5"/><circle class="f-pin-out" cx="18" cy="681" r="4.5"/><circle class="f-pin-out" cx="18" cy="747" r="4.5"/></g>
-</svg>
-    </figure>
-    <h3 class="outs-title">What comes out</h3>
-    <ul class="outs">
-      <li><h4>Estimates priced to win</h4><p>Photos, notes, past jobs and market prices go in from different places. A perfectly priced estimate comes out, quickly and accurately, with a high chance of winning.</p></li>
-      <li><h4>Every price stress tested</h4><p>Before a customer sees the number, a second AI reads the estimate like a homeowner who thinks it is too high. The soft spots get fixed first.</p></li>
-      <li><h4>Follow up that runs itself</h4><p>Sillplate knows what was quoted, what was said and what has gone quiet, across every app. The right message goes out at the right time, on a playbook you approve.</p></li>
-      <li><h4>One screen for the crew</h4><p>Your guys see what matters to them and nothing else: today’s schedule, the work order, where receipts go. No pile of apps to download and no extra license for every seat. A crew lead can share a work order with the hourly guys without the pay on it.</p></li>
-      <li><h4>Margin on every job</h4><p>Job costs, the bank feed and receipts live in different places. Sillplate tracks them together, so you see the real margin on every job and plan the business on it.</p></li>
-      <li><h4>Leads answered in minutes</h4><p>A new request gets a reply drafted from what the customer actually asked for, while you are still on a job.</p></li>
-      <li><h4>Reviews asked for at the right moment</h4><p>When a job closes out clean, the review request goes out. Not three weeks later, when somebody remembers.</p></li>
-      <li><h4>A morning brief</h4><p>What came in overnight, what is waiting on your yes and what is running late. One page, before the first truck leaves.</p></li>
-    </ul>
+    <div class="cases" id="cases" role="region" aria-roledescription="carousel" aria-label="Four problems and how Sillplate handles each">
+      <p class="cases-cue">Four places it goes soft, and what Sillplate does about each.</p>
+      <nav class="picks" aria-label="Problems">
+        <a class="pick" href="#case-estimates" aria-current="true"><b>Estimates</b><span>It is 9 PM and the estimate still is not written.</span></a>
+        <a class="pick" href="#case-follow-up"><b>Follow up</b><span><i>The quote went out.</i> <i>Then nothing.</i></span></a>
+        <a class="pick" href="#case-crew"><b>Crew</b><span>Your crew needs three apps to see one day.</span></a>
+        <a class="pick" href="#case-margin"><b>Margin</b><span>You find out what a job made at tax time.</span></a>
+      </nav>
+      <div class="reel" tabindex="0" role="group" aria-label="Examples. The left and right arrow keys move between them.">
+        <article class="case" id="case-estimates" role="group" aria-roledescription="example" aria-label="1 of 4: Estimates">
+          <div class="case-top">
+            <div>
+              <h3>It is 9 PM and the estimate still is not written.</h3>
+              <p class="case-sub">The job got walked at noon. The photos are in one app, the notes are in another and the price is in somebody’s head.</p>
+            </div>
+            <p class="case-state on">Running in our own company today</p>
+          </div>
+          <div class="trio">
+            <div>
+              <p class="trio-label">Sillplate reads</p>
+              <ul class="srcs">
+                <li><b>What the customer asked for</b><span>texts, calls and emails</span></li>
+                <li><b>Site photos</b><span>CompanyCam or any photo app</span></li>
+                <li><b>The estimator’s notes</b><span>typed or spoken on site</span></li>
+                <li><b>Jobs like this one</b><span>past quotes in Jobber or any system</span></li>
+              </ul>
+            </div>
+            <div>
+              <p class="trio-label">Then it</p>
+              <div class="rig">
+                <p class="rig-mark" aria-hidden="true"><i></i>sillplate<i></i></p>
+                <ol>
+                  <li>Writes the scope, line by line.</li>
+                  <li>Prices it blind with about 13 AI models.</li>
+                  <li>Stress tests it with several tough homeowner personas, across several AI models.</li>
+                </ol>
+                <p class="rig-foot">Then it waits for your yes.</p>
+              </div>
+            </div>
+            <div>
+              <p class="trio-label">You get <span>(an example)</span></p>
+              <div class="out">
+                <p class="out-tag"><b>Draft estimate</b><span>Ready by 7:30 AM</span></p>
+                <p class="out-title">Front porch stair rebuild</p>
+                <dl>
+                  <div><dt>Scope</dt><dd>14 line items</dd></div>
+                  <div><dt>Price</dt><dd>$4,850</dd></div>
+                  <div><dt>Market check</dt><dd>In the fair range</dd></div>
+                  <div><dt>Stress test</dt><dd>2 soft spots fixed</dd></div>
+                </dl>
+                <p class="out-foot">Waiting on the estimator, then the owner.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="case" id="case-follow-up" role="group" aria-roledescription="example" aria-label="2 of 4: Follow up">
+          <div class="case-top">
+            <div>
+              <h3><i>The quote went out.</i> <i>Then nothing.</i></h3>
+              <p class="case-sub">Nobody has time to remember who to chase. And a canned reminder reads like one.</p>
+            </div>
+            <p class="case-state">On the build list</p>
+          </div>
+          <div class="trio">
+            <div>
+              <p class="trio-label">Sillplate reads</p>
+              <ul class="srcs">
+                <li><b>What you quoted</b><span>the estimate in Jobber or any system</span></li>
+                <li><b>What was said</b><span>calls and texts in Quo, email</span></li>
+                <li><b>What they did</b><span>opened it, asked a question, went quiet</span></li>
+                <li><b>Your calendar</b><span>the dates you can really start</span></li>
+              </ul>
+            </div>
+            <div>
+              <p class="trio-label">Then it</p>
+              <div class="rig">
+                <p class="rig-mark" aria-hidden="true"><i></i>sillplate<i></i></p>
+                <ol>
+                  <li>Spots who went quiet, and why.</li>
+                  <li>Writes what a person would write.</li>
+                  <li>Sends it at the right time.</li>
+                </ol>
+                <p class="rig-foot">It runs on a playbook you approve.</p>
+              </div>
+            </div>
+            <div>
+              <p class="trio-label">You get <span>(an example)</span></p>
+              <div class="out">
+                <p class="out-tag"><b>Follow up text</b><span>Day 3, 9:10 AM</span></p>
+                <p class="out-say">Hi Dana, you asked Tuesday if we could start before the 15th. We can. Want us to hold the 12th for you?</p>
+                <dl>
+                  <div><dt>Why now</dt><dd>Opened twice, no reply</dd></div>
+                  <div><dt>Pulled from</dt><dd>Quote, call, calendar</dd></div>
+                </dl>
+                <p class="out-foot">Goes out on the playbook you approved.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="case" id="case-crew" role="group" aria-roledescription="example" aria-label="3 of 4: Crew">
+          <div class="case-top">
+            <div>
+              <h3>Your crew needs three apps to see one day.</h3>
+              <p class="case-sub">The schedule is in one app, the work order in another and the photos in a third. Half of what is in there, they should not see anyway.</p>
+            </div>
+            <p class="case-state">On the build list</p>
+          </div>
+          <div class="trio">
+            <div>
+              <p class="trio-label">Sillplate reads</p>
+              <ul class="srcs">
+                <li><b>Today’s schedule</b><span>Jobber or any system</span></li>
+                <li><b>The work order</b><span>the signed scope, without your prices</span></li>
+                <li><b>Site photos and notes</b><span>CompanyCam or any photo app</span></li>
+                <li><b>Who sees what</b><span>rules you set once</span></li>
+              </ul>
+            </div>
+            <div>
+              <p class="trio-label">Then it</p>
+              <div class="rig">
+                <p class="rig-mark" aria-hidden="true"><i></i>sillplate<i></i></p>
+                <ol>
+                  <li>Builds each person their own screen.</li>
+                  <li>Shows what they need and hides the rest.</li>
+                  <li>Files their photos and receipts to the job.</li>
+                </ol>
+                <p class="rig-foot">You change any screen in minutes.</p>
+              </div>
+            </div>
+            <div>
+              <p class="trio-label">You get <span>(an example)</span></p>
+              <div class="out">
+                <p class="out-tag"><b>Today for Marcus</b><span>Thursday</span></p>
+                <p class="out-title">Deck boards and rail</p>
+                <dl>
+                  <div><dt>Start</dt><dd>8:00 AM, 42 Oak Lane</dd></div>
+                  <div><dt>Work order</dt><dd>6 tasks, 14 photos</dd></div>
+                  <div><dt>Receipts</dt><dd>Snap one, it files itself</dd></div>
+                  <div><dt>Pay</dt><dd>Hidden for hourly crew</dd></div>
+                </dl>
+                <p class="out-foot">Every screen is yours to set, person by person.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="case" id="case-margin" role="group" aria-roledescription="example" aria-label="4 of 4: Margin">
+          <div class="case-top">
+            <div>
+              <h3>You find out what a job made at tax time.</h3>
+              <p class="case-sub">The quote is in one app and payroll is in another. The receipts are in a truck. The bank has the truth.</p>
+            </div>
+            <p class="case-state">On the build list</p>
+          </div>
+          <div class="trio">
+            <div>
+              <p class="trio-label">Sillplate reads</p>
+              <ul class="srcs">
+                <li><b>Quotes and invoices</b><span>Jobber, QuickBooks</span></li>
+                <li><b>What you paid people</b><span>payroll and sub invoices</span></li>
+                <li><b>What you bought</b><span>The Home Depot, supplier bills</span></li>
+                <li><b>What cleared</b><span>your bank feed</span></li>
+              </ul>
+            </div>
+            <div>
+              <p class="trio-label">Then it</p>
+              <div class="rig">
+                <p class="rig-mark" aria-hidden="true"><i></i>sillplate<i></i></p>
+                <ol>
+                  <li>Matches every cost to its job.</li>
+                  <li>Flags the jobs running over.</li>
+                  <li>Tracks margin by job and by kind of work.</li>
+                </ol>
+                <p class="rig-foot">You plan on real numbers.</p>
+              </div>
+            </div>
+            <div>
+              <p class="trio-label">You get <span>(an example)</span></p>
+              <div class="out">
+                <p class="out-tag"><b>Job margin</b><span>This week</span></p>
+                <table>
+                  <thead><tr><th scope="col">Job</th><th scope="col">Billed</th><th scope="col">Margin</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Deck rebuild</th><td>$18,400</td><td>44%</td></tr>
+                    <tr><th scope="row">Bath repaint</th><td>$2,100</td><td>51%</td></tr>
+                    <tr class="low"><th scope="row">Kitchen drywall</th><td>$6,900</td><td>23%</td></tr>
+                  </tbody>
+                </table>
+                <p class="out-flag">Kitchen drywall ran $900 over on materials.</p>
+                <p class="out-foot">By kind of work: decks 41%, paint 49%, drywall 31%.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="reel-nav">
+        <div class="reel-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+        <p class="sr reel-said" aria-live="polite"></p>
+        <div class="reel-arrows">
+          <button type="button" class="reel-arrow" aria-label="Previous example" aria-disabled="true"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3.5 5.5 9l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="reel-arrow" aria-label="Next example"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3.5 12.5 9 7 14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </div>
     <p class="creed">AI does the typing. People make the calls. Nothing new reaches a customer until a person has signed off on it.</p>
-    <p class="fine">Estimates and stress tests run in our own company today. The rest is being built, and early access requests decide the order.</p>
+    <p class="fine">Estimates and stress tests run in our own company today. The rest is on the build list, with more behind it: leads answered in minutes, review requests at the right moment, a morning brief and work orders a sub can run with.</p>
   </div>
 </section>
+<script>
+// The examples sit in one row that swipes sideways. The links above it and the
+// arrows under it move the row, and swiping the row moves them.
+(function () {
+  const root = document.getElementById("cases");
+  const reel = root.querySelector(".reel");
+  const slides = [...reel.children];
+  const picks = [...root.querySelectorAll(".pick")];
+  const dots = [...root.querySelectorAll(".reel-dots i")];
+  const arrows = [...root.querySelectorAll(".reel-arrow")];
+  const said = root.querySelector(".reel-said");
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let at = -1;
+  let moving = 0;
+  let waiting = false;
+
+  function mark(i) {
+    if (i === at) return;
+    const first = at === -1;
+    at = i;
+    picks.forEach((pick, n) => { if (n === i) pick.setAttribute("aria-current", "true"); else pick.removeAttribute("aria-current"); });
+    dots.forEach((dot, n) => dot.classList.toggle("on", n === i));
+    arrows[0].setAttribute("aria-disabled", String(i === 0));
+    arrows[1].setAttribute("aria-disabled", String(i === slides.length - 1));
+    if (!first) said.textContent = "Example " + (i + 1) + " of " + slides.length + ": " + picks[i].querySelector("b").textContent;
+  }
+
+  function nearest() {
+    const box = reel.getBoundingClientRect();
+    const middle = box.left + box.width / 2;
+    let best = 0;
+    let gap = Infinity;
+    slides.forEach((slide, n) => {
+      const r = slide.getBoundingClientRect();
+      const away = Math.abs(r.left + r.width / 2 - middle);
+      if (away < gap) { gap = away; best = n; }
+    });
+    return best;
+  }
+
+  function go(i, fromBelow) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    const pad = parseFloat(getComputedStyle(reel).scrollPaddingLeft) || 0;
+    const left = reel.scrollLeft + slides[i].getBoundingClientRect().left - reel.getBoundingClientRect().left - pad;
+    mark(i);
+    clearTimeout(moving);
+    moving = setTimeout(() => { moving = 0; mark(nearest()); }, 700);
+    reel.scrollTo({ left, behavior: still.matches ? "auto" : "smooth" });
+    // moved with the arrows from the bottom of a tall example: start the next one at its top
+    const top = root.getBoundingClientRect().top;
+    if (fromBelow && top < 0) scrollTo({ top: scrollY + top - 12, behavior: still.matches ? "auto" : "smooth" });
+  }
+
+  picks.forEach((pick, n) => pick.addEventListener("click", (event) => { event.preventDefault(); go(n); }));
+  arrows.forEach((arrow, n) => arrow.addEventListener("click", () => {
+    if (arrow.getAttribute("aria-disabled") !== "true") go(at + (n ? 1 : -1), true);
+  }));
+  reel.addEventListener("keydown", (event) => {
+    if (event.target !== reel || (event.key !== "ArrowRight" && event.key !== "ArrowLeft")) return;
+    event.preventDefault();
+    go(at + (event.key === "ArrowRight" ? 1 : -1));
+  });
+  reel.addEventListener("scroll", () => {
+    if (moving || waiting) return;
+    waiting = true;
+    requestAnimationFrame(() => { waiting = false; if (!moving) mark(nearest()); });
+  }, { passive: true });
+  addEventListener("resize", () => requestAnimationFrame(() => { if (!moving) mark(nearest()); }));
+  mark(nearest());
+})();
+</script>
 <!-- flow:end -->
 
 <style>
-.runs{padding:0 0 96px}
-.rail{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:44px;padding:0;list-style:none}
-.rail::before{content:"";position:absolute;left:0;right:0;top:9px;height:26px;border-radius:9px;background:var(--plate)}
-.rail li{position:relative}
-.bolt{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--on-ink);font-weight:700;font-size:1.0625rem;line-height:1}
-.rail h3{margin-top:20px;font-size:1.25rem;font-weight:700;letter-spacing:-0.025em}
-.rail p{margin-top:8px;font-size:1rem;color:var(--muted)}
-@media (max-width:860px){.runs{padding-bottom:64px}.rail{grid-template-columns:1fr;gap:30px;margin-top:36px}.rail::before{left:9px;right:auto;top:0;bottom:0;width:26px;height:auto}.rail li{padding-left:68px;min-height:44px}.bolt{position:absolute;left:0;top:0}.rail h3{margin-top:0;padding-top:8px}}
-</style>
-<section class="wrap runs" id="how-a-job-runs">
-  <h2>How one estimate runs.</h2>
-  <ol class="rail">
-    <li><span class="bolt">1</span><h3>Walk the job</h3><p>Take photos and leave notes, scope by scope, the way your estimator already does.</p></li>
-    <li><span class="bolt">2</span><h3>The scope gets written</h3><p>AI turns them into a scope of work that leaves no room for “I thought that was included.”</p></li>
-    <li><span class="bolt">3</span><h3>The price gets tested</h3><p>AI models price the job blind, and a skeptical homeowner pushes back on the number.</p></li>
-    <li><span class="bolt">4</span><h3>You approve and send</h3><p>Review the draft, fix what needs fixing, and send it when you say go.</p></li>
-  </ol>
-</section>
-
-<style>
-.works{border-top:1px solid var(--line);padding:88px 0}
+.works{border-top:1px solid var(--line);padding:72px 0}
 .works-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
-.key{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
-.kinds{margin-top:44px;border-bottom:1px solid var(--line)}
-.kind{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;align-items:start;padding:20px 0;border-top:1px solid var(--line)}
-.kind h3{padding-top:7px;font-size:1.0625rem;font-weight:700;letter-spacing:-0.02em;line-height:1.3}
-.tools{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
-.tool{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border:1.5px solid var(--field);border-radius:999px;font-size:0.9375rem;font-weight:500;line-height:1}
-.tool.live{border-color:var(--ink);background:var(--ink);color:var(--on-ink)}
-.tool.live::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--plate)}
-.works-after{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-top:28px}
+.works-rows{margin-top:40px;border-bottom:1px solid var(--line)}
+.works-row{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;align-items:start;padding:22px 0;border-top:1px solid var(--line)}
+.works-row h3{padding-top:7px;font-size:1.0625rem;font-weight:700;letter-spacing:-0.02em;line-height:1.3}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tool{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:999px;background:var(--ink);color:var(--on-ink);font-size:0.9375rem;font-weight:500;line-height:1}
+.tool::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--plate)}
+.works-more{padding-top:5px;font-size:1rem;line-height:1.6;color:var(--muted)}
+.works-after{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-top:24px}
 .works-after a{color:var(--ink);font-weight:600;text-underline-offset:5px}
-.works .fine{margin-top:14px;font-size:0.875rem;color:var(--muted);max-width:44em}
-@media (max-width:860px){.works{padding:64px 0}.works-head{grid-template-columns:1fr;gap:20px}.kinds{margin-top:32px}.kind{grid-template-columns:1fr;gap:10px;padding:20px 0}.kind h3{padding-top:0}}
+.works .fine{margin-top:12px;font-size:0.875rem;color:var(--muted);max-width:44em}
+@media (max-width:860px){.works{padding:52px 0}.works-head{grid-template-columns:1fr;gap:18px}.works-rows{margin-top:28px}.works-row{grid-template-columns:1fr;gap:10px;padding:18px 0}.works-row h3{padding-top:0}.works-more{padding-top:0;font-size:0.9375rem}}
 </style>
 <section class="works" id="works-with">
   <div class="wrap">
     <div class="works-head">
       <h2>Keep your tools. All of them.</h2>
-      <div>
-        <p class="lede">Sillplate is product agnostic. It is not one more app to move into. It sits under the software you already pay for. Jobber shop, ServiceTitan shop or spreadsheet shop, the plate goes underneath.</p>
-        <ul class="key" aria-label="Key">
-          <li class="tool live">Connected in our own company today</li>
-          <li class="tool">On the build list</li>
-        </ul>
+      <p class="lede">Sillplate is product agnostic. It is not one more app to move into. It sits under the software you already pay for.</p>
+    </div>
+    <div class="works-rows">
+      <div class="works-row">
+        <h3 id="works-live">Connected in our own company today</h3>
+        <ul class="tools" aria-labelledby="works-live"><li class="tool">Jobber</li><li class="tool">CompanyCam</li><li class="tool">QuickBooks</li><li class="tool">Quo</li><li class="tool">Google Workspace</li><li class="tool">Google Local Services Ads</li><li class="tool">Wix</li><li class="tool">The Home Depot</li></ul>
       </div>
-    </div>
-    <div class="kinds">
-    <div class="kind">
-      <h3>Jobs and customers</h3>
-      <ul class="tools"><li class="tool live">Jobber<span class="sr">, connected today</span></li><li class="tool">Housecall Pro</li><li class="tool">ServiceTitan</li><li class="tool">Buildertrend</li><li class="tool">JobNimbus</li><li class="tool">AccuLynx</li><li class="tool">JobTread</li><li class="tool">Leap</li><li class="tool">Procore</li><li class="tool">HubSpot</li></ul>
-    </div>
-    <div class="kind">
-      <h3>Photos and measurements</h3>
-      <ul class="tools"><li class="tool live">CompanyCam<span class="sr">, connected today</span></li><li class="tool">EagleView</li><li class="tool">Roofr</li></ul>
-    </div>
-    <div class="kind">
-      <h3>Books and payments</h3>
-      <ul class="tools"><li class="tool live">QuickBooks<span class="sr">, connected today</span></li><li class="tool">Xero</li><li class="tool">Gusto</li><li class="tool">Stripe</li><li class="tool">Square</li><li class="tool">Wisetack</li><li class="tool">Bank feeds</li></ul>
-    </div>
-    <div class="kind">
-      <h3>Phones, email and files</h3>
-      <ul class="tools"><li class="tool live">Quo<span class="sr">, connected today</span></li><li class="tool live">Google Workspace<span class="sr">, connected today</span></li><li class="tool">Microsoft 365</li><li class="tool">CallRail</li><li class="tool">Dropbox</li><li class="tool">DocuSign</li></ul>
-    </div>
-    <div class="kind">
-      <h3>Leads and marketing</h3>
-      <ul class="tools"><li class="tool live">Google Local Services Ads<span class="sr">, connected today</span></li><li class="tool live">Wix<span class="sr">, connected today</span></li><li class="tool">Thumbtack</li><li class="tool">Angi</li><li class="tool">NiceJob</li><li class="tool">Mailchimp</li></ul>
-    </div>
-    <div class="kind">
-      <h3>Supplies and automation</h3>
-      <ul class="tools"><li class="tool live">The Home Depot<span class="sr">, connected today</span></li><li class="tool">Zapier</li><li class="tool">Make</li></ul>
-    </div>
+      <div class="works-row">
+        <h3>On the build list</h3>
+        <p class="works-more">Housecall Pro, ServiceTitan, Buildertrend, JobNimbus, AccuLynx, JobTread, Leap, Procore, HubSpot, EagleView, Roofr, Xero, Gusto, Stripe, Square, Wisetack, bank feeds, Microsoft 365, CallRail, Dropbox, DocuSign, Thumbtack, Angi, NiceJob, Mailchimp, Zapier and Make.</p>
+      </div>
     </div>
     <p class="works-after"><span>Run something else? The tools you name set our build order.</span> <a href="#early-access">Tell us what you run</a></p>
     <p class="fine">Product names belong to their owners. Listing one here means we plan to connect to it, not that its maker endorses Sillplate.</p>
@@ -322,20 +513,20 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
 </section>
 
 <style>
-.proof{background:var(--ink);color:var(--on-ink);padding:88px 0}
-.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:stretch}
-.story-head{display:flex;flex-direction:column}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:auto 0 0;padding:28px 0 0;list-style:none}
-.facts strong{display:block;font-size:clamp(1.75rem,3vw,2.375rem);font-weight:700;letter-spacing:-0.035em;line-height:1.1;color:var(--plate);font-variant-numeric:tabular-nums}
-.facts span{display:block;margin-top:6px;font-size:0.9375rem;line-height:1.4;color:var(--on-ink-muted)}
-.hook{margin-top:22px;max-width:17em;font-size:1.375rem;font-weight:500;line-height:1.4;letter-spacing:-0.01em;color:var(--on-ink)}
+.proof{background:var(--ink);color:var(--on-ink);padding:72px 0}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.hook{margin-top:20px;max-width:17em;font-size:1.375rem;font-weight:500;line-height:1.4;letter-spacing:-0.01em;color:var(--on-ink)}
 .story-body p{color:var(--on-ink-muted);max-width:32em}
-.story-body p + p{margin-top:18px}
+.story-body p + p{margin-top:16px}
 .story-body b{color:var(--on-ink);font-weight:600}
-.saving{margin:56px 0 0;padding:36px 0 0;border-top:1px solid rgba(255,255,255,0.18)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:26px 0 0;padding:0;list-style:none}
+.facts strong{display:block;font-size:clamp(1.75rem,3vw,2.25rem);font-weight:700;letter-spacing:-0.035em;line-height:1.1;color:var(--plate);font-variant-numeric:tabular-nums}
+.facts span{display:block;margin-top:6px;font-size:0.9375rem;line-height:1.4;color:var(--on-ink-muted)}
+.saving{margin:44px 0 0;padding:30px 0 0;border-top:1px solid rgba(255,255,255,0.18)}
 .saving figcaption{font-size:1.25rem;font-weight:700;letter-spacing:-0.02em}
-.lane{display:grid;grid-template-columns:150px minmax(0,1fr) 230px;gap:12px 28px;align-items:center;margin-top:30px}
-.who{font-size:1rem;font-weight:600}
+.lane{display:grid;grid-template-columns:190px minmax(0,1fr) 230px;gap:12px 28px;align-items:center;margin-top:22px}
+.who{font-size:1rem;font-weight:600;line-height:1.3}
+.who span{display:block;margin-top:2px;font-size:0.9375rem;font-weight:400;color:var(--on-ink-muted)}
 .bar{display:flex;gap:3px;height:52px}
 .bar span{flex:1;display:flex;align-items:center;justify-content:center;min-width:0;border-radius:9px;font-size:0.9375rem;font-weight:600;line-height:1}
 .bar.hand span{border:1.5px solid var(--on-ink-muted);color:var(--on-ink)}
@@ -344,20 +535,18 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
 .year{font-size:0.9375rem;line-height:1.35;color:var(--on-ink-muted)}
 .year b{display:block;font-size:1.75rem;font-weight:700;letter-spacing:-0.03em;line-height:1.1;color:var(--on-ink)}
 .year.now b{color:var(--plate)}
-.what{grid-column:2;max-width:44em;font-size:1rem;line-height:1.5;color:var(--on-ink-muted)}
-.what b{color:var(--on-ink);font-weight:600}
-.sum{margin:26px 0 0 178px;font-size:0.875rem;line-height:1.5;color:var(--on-ink-muted)}
-.wins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin:48px 0 0;padding:36px 0 0;border-top:1px solid rgba(255,255,255,0.18);list-style:none}
+.sum{margin:22px 0 0 218px;max-width:46em;font-size:0.875rem;line-height:1.5;color:var(--on-ink-muted)}
+.wins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin:40px 0 0;padding:30px 0 0;border-top:1px solid rgba(255,255,255,0.18);list-style:none}
 .wins h3{position:relative;padding-left:20px;font-size:1.25rem;font-weight:700;letter-spacing:-0.025em;line-height:1.2}
 .wins h3::before{content:"";position:absolute;left:0;top:0.42em;width:9px;height:9px;border-radius:50%;background:var(--plate)}
 .wins p{margin-top:8px;padding-left:20px;font-size:1rem;line-height:1.5;color:var(--on-ink-muted)}
-@media (max-width:860px){.proof{padding:64px 0}.story{grid-template-columns:1fr;gap:28px}.hook{font-size:1.25rem}.facts{margin-top:0}.saving{margin-top:44px;padding-top:30px}.lane{grid-template-columns:1fr;gap:10px;margin-top:28px}.what{grid-column:1}.year{order:3}.year b{display:inline;font-size:1.375rem;margin-right:2px}.bar{height:48px}.bar span{font-size:0.875rem}.sum{margin-left:0;margin-top:24px}.wins{grid-template-columns:1fr;gap:24px;margin-top:44px;padding-top:30px}}
+@media (max-width:860px){.proof{padding:52px 0}.story{grid-template-columns:1fr;gap:26px}.hook{font-size:1.25rem}.saving{margin-top:36px;padding-top:26px}.lane{grid-template-columns:1fr;gap:8px;margin-top:22px}.who span{display:inline;margin:0 0 0 8px}.year b{display:inline;font-size:1.375rem;margin-right:2px}.bar{height:46px}.bar span{font-size:0.875rem}.sum{margin-left:0;margin-top:20px}.wins{grid-template-columns:1fr;gap:20px;margin-top:36px;padding-top:26px}.wins h3{font-size:1.125rem}.wins p{margin-top:4px}}
 @media (max-width:480px){.bar.now span{font-size:0}}
 </style>
-<section class="proof">
+<section class="proof" id="story">
   <div class="wrap">
     <div class="story">
-      <div class="story-head">
+      <div>
         <h2>You know the 9 PM job.</h2>
         <p class="hook">The crew is home. The truck is parked. And today’s estimates still have to be written.</p>
         <ul class="facts">
@@ -367,28 +556,25 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
       </div>
       <div class="story-body">
         <p>We run an eight-person home improvement company in Ocean Pines, Maryland. In 2026 we wrote <b>1,011 estimates</b>, about thirty minutes each. That is 500 hours. <b>Twelve work weeks of typing.</b></p>
-        <p>So we built the thing that does the typing. Photos and notes go in from the job site. Overnight the scope gets written, and about 13 AI models price it blind for under a dollar. <b>By 7:30 the next morning, the drafts are waiting.</b></p>
-        <p>The estimator signs off. Then the owner. <b>No estimate goes out without both.</b></p>
+        <p>So we built the thing that does the typing. <b>By 7:30 the next morning, the drafts are waiting.</b> The estimator signs off. Then the owner. No estimate goes out without both.</p>
       </div>
     </div>
     <figure class="saving">
       <figcaption>Your time on one estimate</figcaption>
       <div class="lane">
-        <p class="who">By hand</p>
+        <p class="who">By hand <span>30 minutes, at 9 PM</span></p>
         <div class="bar hand" aria-hidden="true"><span>Sort</span><span>Write</span><span>Price</span><span>Build</span></div>
         <p class="year"><b>500 hours</b> a year</p>
-        <p class="what"><b>30 minutes.</b> You sort the photos and notes, write the scope, check the price and build the quote. At 9 PM.</p>
       </div>
       <div class="lane">
-        <p class="who">With Sillplate</p>
+        <p class="who">With Sillplate <span>5 minutes is our target</span></p>
         <div class="bar now" aria-hidden="true"><span>Review</span></div>
         <p class="year now"><b>About 85 hours</b> a year, at our target</p>
-        <p class="what"><b>5 minutes is our target.</b> AI does the sorting, writing, pricing and building overnight. You review and approve.</p>
       </div>
-      <p class="sum">Both totals count the 1,011 estimates we wrote in 2026.</p>
+      <p class="sum">By hand, you sort the photos and notes, write the scope, check the price and build the quote. With Sillplate, AI does all four overnight and you review and approve. Both totals count the 1,011 estimates we wrote in 2026.</p>
     </figure>
     <ul class="wins">
-      <li><h3>Your nights back</h3><p>The typing happens while you sleep. The drafts are waiting at 7:30.</p></li>
+      <li><h3>Your nights back</h3><p>The typing happens while you sleep.</p></li>
       <li><h3>Estimates customers love</h3><p>Our customers love the detail and the quality of the estimate they get.</p></li>
       <li><h3>Priced right</h3><p>Every price is tested against the market before it goes out.</p></li>
     </ul>
@@ -396,7 +582,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
 </section>
 
 <style>
-.access{padding:96px 0 88px}
+.access{padding:80px 0 76px}
 .access .cols{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
 .access .cols > div:first-child{position:sticky;top:32px}
 .access .lede{margin-top:20px}
@@ -407,19 +593,32 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
 .form-stack{display:flex;flex-direction:column;align-items:center;gap:10px}
 .card{width:calc(100% - 56px);background:var(--surface);border:1.5px solid var(--ink);border-radius:24px;padding:32px;scroll-margin-top:16px}
 .card [hidden]{display:none!important}
+.card > *{transition:opacity 200ms ease,transform 200ms ease}
+.card.leaving > *{opacity:0;transform:translateY(-6px)}
+.card.entering{overflow:hidden;transition:height 400ms cubic-bezier(0.2,0.8,0.2,1)}
+.card.entering > *{animation:step-in 400ms cubic-bezier(0.2,0.8,0.2,1) both}
+@keyframes step-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .plate-bar{display:flex;align-items:center;justify-content:space-between;width:calc(100% - 28px);height:26px;padding:0 14px;border-radius:9px;background:var(--plate)}
 .plate-bar i{width:10px;height:10px;border-radius:50%;background:var(--ink)}
 .base-bar{width:100%;height:26px;border-radius:9px;background:var(--ink)}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 .field{display:flex;flex-direction:column;gap:8px;min-width:0}
 .step > .field + .field,.grid2 + .field{margin-top:18px}
-.field label{font-size:0.9375rem;font-weight:600;line-height:1.3}
+.field label,.field .label{font-size:0.9375rem;font-weight:600;line-height:1.3}
 .field label small{font-weight:400;color:var(--muted);font-size:0.875rem}
 .field input,.field textarea{width:100%;min-height:52px;padding:0 16px;border:1.5px solid var(--field);border-radius:12px;background:var(--surface);color:var(--ink);font:400 1rem/1.4 var(--font)}
 .field textarea{min-height:104px;padding:14px 16px;resize:vertical}
 .field input:focus,.field textarea:focus{outline:3px solid rgba(240,160,48,0.6);outline-offset:1px;border-color:var(--ink)}
-.field input[aria-invalid="true"]{border-color:#B3261E}
+.select{position:relative}
+.select select{width:100%;min-height:52px;padding:0 46px 0 16px;border:1.5px solid var(--field);border-radius:12px;background:var(--surface);color:var(--ink);font:400 1rem/1.4 var(--font);-webkit-appearance:none;appearance:none;cursor:pointer}
+.select select:invalid{color:var(--muted)}
+.select select option{color:var(--ink)}
+.select select:focus{outline:3px solid rgba(240,160,48,0.6);outline-offset:1px;border-color:var(--ink)}
+.select::after{content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);pointer-events:none}
+.field input[aria-invalid="true"],.select select[aria-invalid="true"],.field[aria-invalid="true"] .choice span{border-color:#B3261E}
 .field ::placeholder{color:var(--muted);opacity:0.75}
+.field.row{flex-direction:row;align-items:center;gap:14px}
+.field.row label{flex:none}
 .err{font-size:0.875rem;color:#B3261E;line-height:1.3}
 .note{font-size:0.875rem;line-height:1.35;color:var(--muted)}
 .textlink{position:relative;padding:0;border:0;background:none;color:var(--ink);font:600 0.875rem/1.35 var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer;overflow-wrap:anywhere;text-align:left}
@@ -433,13 +632,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
 .meter i.on{background:var(--plate)}
 .hello{width:100%;font-size:0.9375rem;line-height:1.5}
 .hello b{font-weight:600;overflow-wrap:anywhere}
-.hello.why{margin-top:-4px;color:var(--muted)}
 .step{margin:0;padding:0;border:0;min-width:0}
 .q{display:block;width:100%;padding:0;font-size:1.375rem;font-weight:700;letter-spacing:-0.025em;line-height:1.2;text-wrap:balance}
 .q:focus{outline:none}
 .hint{margin-top:8px;font-size:0.9375rem;line-height:1.45;color:var(--muted)}
-.choices{display:grid;gap:8px;margin-top:20px}
-.choices.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.choices{display:grid;gap:8px}
 .choices.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .choices.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .choice{position:relative;display:block}
@@ -456,7 +653,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
 .chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--field);border-radius:999px;background:var(--surface);font-size:0.9375rem;font-weight:500;line-height:1}
 .chip input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
 .chip input:focus-visible + span{outline:3px solid var(--plate);outline-offset:2px}
-.hint + .field,.choices + .field,.set + .field{margin-top:22px}
+.hint + .field,.set + .field{margin-top:22px}
 .nav{display:flex;align-items:center;gap:6px;margin-top:26px}
 .nav .btn{flex:1}
 .nav .btn.quiet{flex:none;min-height:56px;margin-left:auto;padding:0 4px 0 16px;background:none;color:var(--ink);font-size:1rem;text-decoration:underline;text-underline-offset:4px}
@@ -475,16 +672,17 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
 .dock .btn{width:100%;min-height:52px}
 @media (min-width:861px){.dock{display:none}}
 @media (hover:hover){.chip:hover span,.choice:hover span{border-color:var(--ink)}}
-@media (max-width:860px){.access{padding:64px 0;scroll-margin-top:-28px}.access .cols{grid-template-columns:1fr;gap:30px}.access .cols > div:first-child{position:static}.next{display:none}.card{width:calc(100% - 24px);padding:22px}.plate-bar{width:calc(100% - 12px)}.grid2{grid-template-columns:1fr}.q{font-size:1.25rem}.choices.c3{grid-template-columns:repeat(2,minmax(0,1fr))}.choices.c4,.choices.c5{grid-template-columns:1fr}.choice span{min-height:50px}.set{margin-top:16px}.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.chip{display:block}.chip span{display:flex;justify-content:center;min-height:46px;padding:6px 10px;border-radius:14px;font-size:0.875rem;line-height:1.15;text-align:center}}
+@media (max-width:1100px){.choices.c5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.access{padding:52px 0 56px;scroll-margin-top:-20px}.access .cols{grid-template-columns:1fr;gap:30px}.access .cols > div:first-child{position:static}.next{display:none}.card{width:calc(100% - 24px);padding:22px}.plate-bar{width:calc(100% - 12px)}.grid2{grid-template-columns:1fr}.field.row{flex-direction:column;align-items:stretch;gap:8px}.q{font-size:1.25rem}.choices.c5{grid-template-columns:repeat(3,minmax(0,1fr))}.choices.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.choice span{min-height:48px}.set{margin-top:16px}.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.chip{display:block}.chip span{display:flex;justify-content:center;min-height:46px;padding:6px 10px;border-radius:14px;font-size:0.875rem;line-height:1.15;text-align:center}}
 </style>
 <section class="access" id="early-access">
   <div class="wrap cols">
     <div>
       <h2>Get early access.</h2>
-      <p class="lede">We are opening Sillplate to a small group of home improvement companies first. Leave your name and email and you are on the list.</p>
+      <p class="lede">We are opening Sillplate to a small group of home improvement companies first. Tell us a little about your company and you are on the list.</p>
       <ol class="next">
-        <li>Request access. Three fields.</li>
-        <li>Answer six quick questions, if you like, so we know which tools to connect first.</li>
+        <li>Tell us about your company. It takes about a minute.</li>
+        <li>Pick the tools you run, so we know what to connect first.</li>
         <li>We email you when your spot opens.</li>
       </ol>
     </div>
@@ -492,83 +690,84 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
       <form class="card" id="access-form" novalidate>
         <div class="joined" id="joined" hidden>
           <span class="joined-chip"><i aria-hidden="true"></i>You are on the list</span>
-          <span class="count" id="count">Question 1 of 6</span>
-          <div class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="count" id="count">Question 1 of 3</span>
+          <div class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i></div>
           <p class="hello" id="hello" hidden><span id="hello-text"></span> <button type="button" class="textlink" data-change>Wrong address?</button></p>
-          <p class="hello why" id="hello-why" hidden>Six quick questions tell us which tools to connect first. Tap an answer to move on. Skip any you like.</p>
         </div>
 
         <div class="step" data-step="contact">
           <div class="grid2">
             <div class="field">
               <label for="name">Your name</label>
-              <input id="name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" required>
-              <p class="err" id="err-name" hidden>Enter your name.</p>
+              <input id="name" name="name" type="text" autocomplete="name" autocapitalize="words" maxlength="80" enterkeyhint="next" required>
+              <p class="err" id="err-name" hidden></p>
             </div>
             <div class="field">
               <label for="company">Company</label>
-              <input id="company" name="company" type="text" autocomplete="organization" autocapitalize="words" enterkeyhint="next" required>
-              <p class="err" id="err-company" hidden>Enter your company name.</p>
+              <input id="company" name="company" type="text" autocomplete="organization" autocapitalize="words" maxlength="100" enterkeyhint="next" required>
+              <p class="err" id="err-company" hidden></p>
             </div>
           </div>
           <div class="field">
             <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="go" required>
-            <p class="err" id="err-email" hidden>Enter an email address we can reach you at.</p>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="254" enterkeyhint="next" required>
+            <p class="err" id="err-email" hidden></p>
             <p class="note" id="email-fix" hidden>Did you mean <button type="button" class="textlink" id="email-fix-button"></button>?</p>
           </div>
-        </div>
-
-        <fieldset class="step" data-step="work" hidden>
-          <legend class="q" tabindex="-1" aria-describedby="count">What kind of work do you do?</legend>
-          <p class="hint">Pick the main one.</p>
-          <div class="choices c3">
-            <label class="choice"><input type="radio" name="work" id="work-handyman" value="Handyman"><span>Handyman</span></label>
-            <label class="choice"><input type="radio" name="work" id="work-remodeling" value="Remodeling"><span>Remodeling</span></label>
-            <label class="choice"><input type="radio" name="work" id="work-newconstruction" value="New construction"><span>New construction</span></label>
-            <label class="choice"><input type="radio" name="work" id="work-painting" value="Painting"><span>Painting</span></label>
-            <label class="choice"><input type="radio" name="work" id="work-decks" value="Decks and exteriors"><span>Decks and exteriors</span></label>
-            <label class="choice"><input type="radio" name="work" id="work-roofing" value="Roofing and siding"><span>Roofing and siding</span></label>
-            <label class="choice"><input type="radio" name="work" id="work-flooring" value="Flooring"><span>Flooring</span></label>
-            <label class="choice"><input type="radio" name="work" id="work-hvac" value="HVAC"><span>HVAC</span></label>
-            <label class="choice"><input type="radio" name="work" id="work-plumbing" value="Plumbing"><span>Plumbing</span></label>
-            <label class="choice"><input type="radio" name="work" id="work-electrical" value="Electrical"><span>Electrical</span></label>
-            <label class="choice"><input type="radio" name="work" id="work-landscaping" value="Landscaping and lawn care"><span>Landscaping and lawn care</span></label>
-            <label class="choice"><input type="radio" name="work" id="work-cleaning" value="Cleaning"><span>Cleaning</span></label>
-            <label class="choice"><input type="radio" name="work" id="work-restoration" value="Restoration"><span>Restoration</span></label>
-            <label class="choice"><input type="radio" name="work" id="work-other" value="Something else"><span>Something else</span></label>
+          <div class="field">
+            <label for="work">What kind of work do you do?</label>
+            <div class="select">
+              <select id="work" name="work" required>
+                <option value="" selected disabled hidden>Pick the main one</option>
+                <option>Handyman</option>
+                <option>Remodeling</option>
+                <option>New construction</option>
+                <option>Painting</option>
+                <option>Decks and exteriors</option>
+                <option>Roofing and siding</option>
+                <option>Flooring</option>
+                <option>HVAC</option>
+                <option>Plumbing</option>
+                <option>Electrical</option>
+                <option>Landscaping and lawn care</option>
+                <option>Cleaning</option>
+                <option>Restoration</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <p class="err" id="err-work" hidden></p>
           </div>
           <div class="field" id="work-more" hidden>
             <label for="work-other-text">What kind of work?</label>
             <input id="work-other-text" name="work_other" type="text" autocomplete="off" maxlength="80" enterkeyhint="next">
+            <p class="err" id="err-work-other-text" hidden></p>
           </div>
-        </fieldset>
-
-        <fieldset class="step" data-step="team" hidden>
-          <legend class="q" tabindex="-1" aria-describedby="count">How big is your team?</legend>
-          <div class="choices c5">
-            <label class="choice"><input type="radio" name="team" id="team-1" value="Just me"><span>Just me</span></label>
-            <label class="choice"><input type="radio" name="team" id="team-2-5" value="2 to 5"><span>2 to 5</span></label>
-            <label class="choice"><input type="radio" name="team" id="team-6-15" value="6 to 15"><span>6 to 15</span></label>
-            <label class="choice"><input type="radio" name="team" id="team-16-50" value="16 to 50"><span>16 to 50</span></label>
-            <label class="choice"><input type="radio" name="team" id="team-50" value="Over 50"><span>Over 50</span></label>
+          <div class="field" id="team" role="radiogroup" aria-labelledby="team-label" aria-required="true">
+            <p class="label" id="team-label">How big is your team?</p>
+            <div class="choices c5">
+              <label class="choice"><input type="radio" name="team" id="team-1" value="Just me"><span>Just me</span></label>
+              <label class="choice"><input type="radio" name="team" id="team-2-5" value="2 to 5"><span>2 to 5</span></label>
+              <label class="choice"><input type="radio" name="team" id="team-6-15" value="6 to 15"><span>6 to 15</span></label>
+              <label class="choice"><input type="radio" name="team" id="team-16-50" value="16 to 50"><span>16 to 50</span></label>
+              <label class="choice"><input type="radio" name="team" id="team-50" value="Over 50"><span>Over 50</span></label>
+            </div>
+            <p class="err" id="err-team" hidden></p>
           </div>
-        </fieldset>
-
-        <fieldset class="step" data-step="estimates" hidden>
-          <legend class="q" tabindex="-1" aria-describedby="count">How many estimates do you send a month?</legend>
-          <p class="hint">A rough number is fine.</p>
-          <div class="choices c4">
-            <label class="choice"><input type="radio" name="estimates" id="est-20" value="Under 20"><span>Under 20</span></label>
-            <label class="choice"><input type="radio" name="estimates" id="est-50" value="20 to 50"><span>20 to 50</span></label>
-            <label class="choice"><input type="radio" name="estimates" id="est-100" value="51 to 100"><span>51 to 100</span></label>
-            <label class="choice"><input type="radio" name="estimates" id="est-over" value="Over 100"><span>Over 100</span></label>
+          <div class="field" id="estimates" role="radiogroup" aria-labelledby="estimates-label" aria-required="true">
+            <p class="label" id="estimates-label">How many estimates do you send a month?</p>
+            <div class="choices c4">
+              <label class="choice"><input type="radio" name="estimates" id="est-20" value="Under 20"><span>Under 20</span></label>
+              <label class="choice"><input type="radio" name="estimates" id="est-50" value="20 to 50"><span>20 to 50</span></label>
+              <label class="choice"><input type="radio" name="estimates" id="est-100" value="51 to 100"><span>51 to 100</span></label>
+              <label class="choice"><input type="radio" name="estimates" id="est-over" value="Over 100"><span>Over 100</span></label>
+            </div>
+            <p class="err" id="err-estimates" hidden></p>
           </div>
-        </fieldset>
+        </div>
 
         <fieldset class="step" data-step="tools" hidden>
           <legend class="q" tabindex="-1" aria-describedby="count">What do you run your jobs on?</legend>
-          <p class="hint">Tap everything you use.</p>
+          <p class="hint">Tap everything you use. Your answers decide what we connect first.</p>
           <div class="set">
             <p class="set-name" id="set-jobs">Jobs and customers</p>
             <div class="chips" role="group" aria-labelledby="set-jobs"><label class="chip"><input type="checkbox" name="tools" id="tool-jobber" value="Jobber"><span>Jobber</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-housecall" value="Housecall Pro"><span>Housecall Pro</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-servicetitan" value="ServiceTitan"><span>ServiceTitan</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-jobnimbus" value="JobNimbus"><span>JobNimbus</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-buildertrend" value="Buildertrend"><span>Buildertrend</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-acculynx" value="AccuLynx"><span>AccuLynx</span></label></div>
@@ -581,15 +780,15 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
             <p class="set-name" id="set-paper">Spreadsheets and paper</p>
             <div class="chips" role="group" aria-labelledby="set-paper"><label class="chip"><input type="checkbox" name="tools" id="tool-spreadsheets" value="Spreadsheets"><span>Spreadsheets</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-paper" value="Pen and paper"><span>Pen and paper</span></label></div>
           </div>
-          <div class="field">
-            <label for="tools-named">Something else? <small>(optional)</small></label>
+          <div class="field row">
+            <label for="tools-named">Something else?</label>
             <input id="tools-named" name="tools_named" type="text" autocomplete="off" maxlength="120" placeholder="JobTread, Procore" enterkeyhint="next">
           </div>
         </fieldset>
 
         <fieldset class="step" data-step="stack" hidden>
           <legend class="q" tabindex="-1" aria-describedby="count">What else do you run on?</legend>
-          <p class="hint">Tap everything you use. It decides which tools we connect first.</p>
+          <p class="hint">Tap everything you use.</p>
           <div class="set">
             <p class="set-name" id="set-books">Books and payments</p>
             <div class="chips" role="group" aria-labelledby="set-books"><label class="chip"><input type="checkbox" name="tools" id="tool-quickbooks" value="QuickBooks"><span>QuickBooks</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-xero" value="Xero"><span>Xero</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-gusto" value="Gusto"><span>Gusto</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-square" value="Square"><span>Square</span></label></div>
@@ -606,8 +805,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
             <p class="set-name" id="set-supplies">Supplies and automation</p>
             <div class="chips" role="group" aria-labelledby="set-supplies"><label class="chip"><input type="checkbox" name="tools" id="tool-homedepot" value="The Home Depot"><span>The Home Depot</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-zapier" value="Zapier"><span>Zapier</span></label><label class="chip"><input type="checkbox" name="tools" id="tool-make" value="Make"><span>Make</span></label></div>
           </div>
-          <div class="field">
-            <label for="stack-named">Anything else? <small>(optional)</small></label>
+          <div class="field row">
+            <label for="stack-named">Anything else?</label>
             <input id="stack-named" name="stack_named" type="text" autocomplete="off" maxlength="120" placeholder="CallRail, Dropbox, NiceJob" enterkeyhint="next">
           </div>
         </fieldset>
@@ -616,11 +815,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
           <h3 class="q" tabindex="-1" id="more-title" aria-describedby="count">What eats your nights?</h3>
           <p class="hint" id="more-hint">The work you would hand off first. A sentence is plenty.</p>
           <div class="field">
-            <textarea id="headache" name="headache" rows="3" aria-labelledby="more-title" aria-describedby="more-hint"></textarea>
+            <textarea id="headache" name="headache" rows="3" maxlength="1000" aria-labelledby="more-title" aria-describedby="more-hint"></textarea>
           </div>
           <div class="field">
             <label for="phone">Phone <small>(optional)</small></label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="done" aria-describedby="phone-note">
+            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" enterkeyhint="done" aria-describedby="phone-note">
+            <p class="err" id="err-phone" hidden></p>
             <p class="note" id="phone-note">Only if you would rather get a call or a text than an email.</p>
           </div>
         </div>
@@ -683,65 +883,173 @@ const ENTRY = {
 const form = document.getElementById("access-form");
 const statusLine = document.getElementById("form-status");
 const byId = (id) => document.getElementById(id);
-const STEPS = ["contact", "work", "team", "estimates", "tools", "stack", "more", "done"];
+// Step one puts someone on the list. The three steps after it ask what they run.
+const STEPS = ["contact", "tools", "stack", "more", "done"];
 const QUESTIONS = STEPS.length - 2;
 let at = 0;          // which step is showing
 let lastSaved = "";  // what was last sent, so the same answers are never sent twice
 let onList = false;  // true once the first step has been saved
-let returnTo = 0;    // where to go back to after fixing the email address
+let returnTo = 0;    // where to go back to after fixing the first step
 
 const stepEl = (name) => form.querySelector('[data-step="' + name + '"]');
-const text = (data, key) => String(data.get(key) || "").trim();
+const text = (data, key) => String(data.get(key) || "").trim().replace(/\s+/g, " ");
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 
 function say(message, state) {
   statusLine.textContent = message || "";
   if (state) statusLine.dataset.state = state; else statusLine.removeAttribute("data-state");
 }
 
-// ---- the first step: name, company, email
-const required = [
-  ["name", v => v.trim().length > 0],
-  ["company", v => v.trim().length > 0],
-  ["email", v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())]
-];
+// ---- what counts as a real answer
 
-function check(id, ok) {
-  const input = byId(id);
-  const error = byId("err-" + id);
-  const valid = ok(input.value);
-  input.setAttribute("aria-invalid", valid ? "false" : "true");
-  if (valid) input.removeAttribute("aria-describedby"); else input.setAttribute("aria-describedby", "err-" + id);
-  error.hidden = valid;
-  return valid;
+// An email address: one @, a name before it, and a domain with a real ending after it.
+function validEmail(value) {
+  const v = value.trim();
+  const split = v.lastIndexOf("@");
+  if (v.length > 254 || /\s/.test(v) || split < 1 || v.indexOf("@") !== split) return false;
+  const local = v.slice(0, split);
+  const labels = v.slice(split + 1).split(".");
+  if (local.length > 64 || !/^[A-Za-z0-9.!#$%&'*+\/=?^_`{|}~-]+$/.test(local)) return false;
+  if (local.startsWith(".") || local.endsWith(".") || local.includes("..")) return false;
+  if (labels.length < 2 || !labels.every((label) => /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(label))) return false;
+  return /^[A-Za-z]{2,24}$/.test(labels[labels.length - 1]);
 }
 
-required.forEach(([id, ok]) => {
-  byId(id).addEventListener("blur", () => {
-    if (byId(id).getAttribute("aria-invalid") === "true") check(id, ok);
-  });
+// A phone number. Gives it back written one way, "" when the field is empty, or null when it is not a phone number.
+function readPhone(value) {
+  const typed = value.trim();
+  if (!typed) return "";
+  if (/[^\d+()\-.\s]/.test(typed) || typed.lastIndexOf("+") > 0) return null;
+  const digits = typed.replace(/\D/g, "");
+  if (typed.startsWith("+") && digits[0] !== "1") {
+    return digits.length >= 8 && digits.length <= 15 ? "+" + digits : null;   // another country, with its country code
+  }
+  // United States and Canada: ten digits. The area code and the three after it never start with 0 or 1.
+  const ten = digits.length === 11 && digits[0] === "1" ? digits.slice(1) : digits;
+  if (!/^[2-9]\d\d[2-9]\d{6}$/.test(ten) || /^(\d)\1{9}$/.test(ten)) return null;
+  return "(" + ten.slice(0, 3) + ") " + ten.slice(3, 6) + "-" + ten.slice(6);
+}
+
+// ---- the fields. Everything on step one is needed. The phone number is not, but it has to be one.
+const FIELDS = [
+  { id: "name", test: (v) => (v.match(/\p{L}/gu) || []).length >= 2 && !v.includes("@"), say: "Enter your name." },
+  { id: "company", test: (v) => v.trim().length >= 2 && /[\p{L}\p{N}]/u.test(v), say: "Enter your company name." },
+  { id: "email", test: validEmail, say: (v) => v.trim() ? "That is not a full email address. It should look like name@company.com." : "Enter your email address." },
+  { id: "work", test: (v) => v !== "", say: "Pick the kind of work you do." },
+  { id: "work-other-text", when: () => byId("work").value === "Something else", test: (v) => v.trim().length >= 2, say: "Tell us what kind of work you do." },
+  { id: "team", group: true, test: (v) => v !== "", say: "Pick your team size." },
+  { id: "estimates", group: true, test: (v) => v !== "", say: "Pick a rough number." }
+];
+const PHONE = { id: "phone", keep: "phone-note", test: (v) => readPhone(v) !== null, say: "Enter a 10 digit phone number, like 410 555 0100, or leave this blank." };
+
+function valueOf(field) {
+  if (!field.group) return byId(field.id).value;
+  const picked = form.querySelector('input[name="' + field.id + '"]:checked');
+  return picked ? picked.value : "";
+}
+
+function check(field) {
+  const target = byId(field.id);
+  const error = byId("err-" + field.id);
+  const value = valueOf(field);
+  const ok = (field.when && !field.when()) || field.test(value);
+  target.setAttribute("aria-invalid", ok ? "false" : "true");
+  const described = [ok ? "" : error.id, field.keep || ""].filter(Boolean).join(" ");
+  if (described) target.setAttribute("aria-describedby", described); else target.removeAttribute("aria-describedby");
+  if (!ok) error.textContent = typeof field.say === "function" ? field.say(value) : field.say;
+  error.hidden = ok;
+  return ok;
+}
+const flagged = (field) => byId(field.id).getAttribute("aria-invalid") === "true";
+
+// The line under the button says how many answers still need a look, and goes away when none do.
+function tally() {
+  const left = FIELDS.filter(flagged).length;
+  if (at !== 0) return;
+  say(left === 0 ? "" : left === 1 ? "One answer needs a look." : left + " answers need a look.", left ? "error" : "");
+}
+
+// A message that appears or goes away under a press moves the thing being pressed, and the press misses it.
+// So whatever a field does when it loses focus waits until the press that took the focus has finished.
+let pressing = false;
+let afterPress = [];
+function released() {
+  pressing = false;
+  const waiting = afterPress;
+  afterPress = [];
+  setTimeout(() => waiting.forEach((run) => run()), 0);
+}
+addEventListener("pointerdown", () => { pressing = true; }, true);
+addEventListener("pointerup", released, true);
+addEventListener("pointercancel", released, true);
+const oncePressed = (run) => { if (pressing) afterPress.push(run); else run(); };
+
+// An email address has no spaces in it, so none get in.
+byId("email").addEventListener("keydown", (event) => { if (event.key === " ") event.preventDefault(); });
+byId("email").addEventListener("input", () => {
+  const input = byId("email");
+  if (/\s/.test(input.value)) input.value = input.value.replace(/\s+/g, "");
+});
+
+// A phone number is digits and the marks people write between them. Nothing else gets in.
+const phoneOnly = (v) => v.replace(/[^\d+()\-.\s]/g, "").replace(/(?!^)\+/g, "").replace(/\s{2,}/g, " ");
+byId("phone").addEventListener("input", () => {
+  const input = byId("phone");
+  if (phoneOnly(input.value) === input.value) return;
+  const caret = phoneOnly(input.value.slice(0, input.selectionStart)).length;
+  input.value = phoneOnly(input.value);
+  input.setSelectionRange(caret, caret);
+});
+byId("phone").addEventListener("blur", () => {
+  const read = readPhone(byId("phone").value);
+  if (read) byId("phone").value = read;
+});
+
+// Say what is wrong when someone leaves a field with a mistake in it, and stop the moment it is right.
+[...FIELDS, PHONE].forEach((field) => {
+  const target = byId(field.id);
+  if (!field.group) {
+    target.addEventListener("blur", () => oncePressed(() => { if (target.value.trim() !== "" || flagged(field)) check(field); }));
+    target.addEventListener("input", () => { if (flagged(field)) { check(field); if (statusLine.textContent) tally(); } });
+  }
+  target.addEventListener("change", () => { if (flagged(field)) { check(field); if (statusLine.textContent) tally(); } });
+});
+
+byId("work").addEventListener("change", () => {
+  const other = byId("work").value === "Something else";
+  byId("work-more").hidden = !other;
+  if (!other) { byId("work-other-text").value = ""; check(FIELDS[4]); if (statusLine.textContent) tally(); }
 });
 
 // A mistyped email domain is the easiest way to lose someone, so offer the fix.
 const DOMAIN_FIXES = {
-  "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gmal.com": "gmail.com", "gnail.com": "gmail.com", "gmail.co": "gmail.com", "gmail.con": "gmail.com", "gmail.cmo": "gmail.com",
-  "yaho.com": "yahoo.com", "yhoo.com": "yahoo.com", "yahoo.con": "yahoo.com", "yahoo.co": "yahoo.com",
-  "hotmial.com": "hotmail.com", "hotmal.com": "hotmail.com", "hotmail.con": "hotmail.com",
-  "outlok.com": "outlook.com", "outloo.com": "outlook.com", "outlook.con": "outlook.com",
-  "iclod.com": "icloud.com", "icloud.con": "icloud.com", "aol.con": "aol.com", "comcast.ent": "comcast.net", "verizon.ent": "verizon.net"
+  "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gmal.com": "gmail.com", "gnail.com": "gmail.com", "gmail.co": "gmail.com",
+  "yaho.com": "yahoo.com", "yhoo.com": "yahoo.com", "yahoo.co": "yahoo.com",
+  "hotmial.com": "hotmail.com", "hotmal.com": "hotmail.com",
+  "outlok.com": "outlook.com", "outloo.com": "outlook.com",
+  "iclod.com": "icloud.com"
 };
+const ENDING_FIXES = { con: "com", cmo: "com", ocm: "com", vom: "com", xom: "com", comm: "com", ent: "net", nte: "net", ogr: "org" };
 function offerEmailFix() {
   const value = byId("email").value.trim();
   const split = value.lastIndexOf("@");
-  const fix = split > 0 ? DOMAIN_FIXES[value.slice(split + 1).toLowerCase()] : "";
+  let fix = "";
+  if (split > 0) {
+    const domain = value.slice(split + 1).toLowerCase();
+    const dot = domain.lastIndexOf(".");
+    const ending = ENDING_FIXES[domain.slice(dot + 1)];
+    fix = DOMAIN_FIXES[domain] || (dot > 0 && ending ? domain.slice(0, dot + 1) + ending : "");
+  }
   byId("email-fix").hidden = !fix;
   if (fix) byId("email-fix-button").textContent = value.slice(0, split + 1) + fix;
 }
-byId("email").addEventListener("blur", offerEmailFix);
+byId("email").addEventListener("blur", () => oncePressed(offerEmailFix));
 byId("email-fix-button").addEventListener("click", () => {
   byId("email").value = byId("email-fix-button").textContent;
   byId("email-fix").hidden = true;
-  check("email", required[2][1]);
+  check(FIELDS[2]);
+  if (statusLine.textContent) tally();
 });
 
 // ---- what gets sent
@@ -755,7 +1063,7 @@ function answers() {
     name: text(data, "name"),
     company: text(data, "company"),
     email: text(data, "email").toLowerCase(),
-    phone: text(data, "phone"),
+    phone: readPhone(text(data, "phone")) || "",
     work: kind === "Something else" && text(data, "work_other") ? "Something else: " + text(data, "work_other") : kind,
     team: text(data, "team"),
     estimates: text(data, "estimates"),
@@ -789,11 +1097,8 @@ addEventListener("pagehide", keepOnLeaving);
 
 // ---- moving between steps
 function answered(name) {
-  if (name === "tools" || name === "stack") {
-    const typed = stepEl(name).querySelector('input[type="text"]').value.trim();
-    return typed !== "" || stepEl(name).querySelector("input:checked") !== null;
-  }
-  return text(new FormData(form), name) !== "";
+  const typed = stepEl(name).querySelector('input[type="text"]');
+  return (typed && typed.value.trim() !== "") || stepEl(name).querySelector("input:checked") !== null;
 }
 
 function labelButton() {
@@ -807,14 +1112,27 @@ function labelButton() {
   button.classList.toggle("quiet", label === "Skip");
 }
 
+// Once someone is answering, the page never gets shorter between questions.
+// Without this the browser pulls the page down when a short question follows a
+// tall one, and the card jumps away from where the visitor is looking.
+const stack = form.parentElement;
+let heldAtWidth = 0;
+function hold() {
+  const width = stack.getBoundingClientRect().width;
+  if (Math.abs(width - heldAtWidth) > 1) { stack.style.minHeight = ""; heldAtWidth = width; }
+  const held = parseFloat(stack.style.minHeight) || 0;
+  const tall = stack.getBoundingClientRect().height;
+  if (tall > held) stack.style.minHeight = Math.ceil(tall) + "px";
+}
+
 function show(index) {
+  if (at > 0) hold();
   at = index;
   const name = STEPS[at];
   const asking = at >= 1 && at <= QUESTIONS;
   STEPS.forEach((step, i) => { stepEl(step).hidden = i !== at; });
   byId("joined").hidden = !asking;
   byId("hello").hidden = at !== 1;
-  byId("hello-why").hidden = at !== 1;
   byId("reassure").hidden = at !== 0;
   byId("nav").hidden = name === "done";
   byId("back").hidden = at < 2;
@@ -825,19 +1143,51 @@ function show(index) {
   labelButton();
   const heading = stepEl(name).querySelector(".q");
   if (heading) heading.focus({ preventScroll: true });
+  else if (returnTo) byId("email").focus({ preventScroll: true });
   // keep the top of the card in view, so each question starts in the same place
-  const top = form.getBoundingClientRect().top;
-  if (top < 8 || top > 96) scrollTo({ top: scrollY + top - 16, behavior: calm() ? "auto" : "smooth" });
+  const box = form.getBoundingClientRect();
+  if (box.top < 8 || box.top > 96 || (box.top > 16 && box.bottom > innerHeight)) scrollTo({ top: scrollY + box.top - 16, behavior: calm() ? "auto" : "smooth" });
+}
+
+// Screens change with a short fade while the card eases to its new height, so the change is easy to follow.
+let turnTimers = [];
+function settle() {
+  turnTimers.forEach(clearTimeout);
+  turnTimers = [];
+  form.classList.remove("leaving", "entering");
+  form.style.height = "";
+}
+function turn(index) {
+  if (calm()) { show(index); return; }
+  if (form.classList.contains("leaving")) return;
+  settle();
+  const before = form.getBoundingClientRect().height;
+  form.classList.add("leaving");
+  turnTimers.push(setTimeout(() => {
+    show(index);
+    const after = form.getBoundingClientRect().height;
+    form.classList.remove("leaving");
+    form.style.height = before + "px";
+    form.getBoundingClientRect();   // take the starting height before easing to the new one
+    form.classList.add("entering");
+    form.style.height = after + "px";
+    turnTimers.push(setTimeout(settle, 440));
+  }, 200));
 }
 
 async function join() {
-  const failed = required.filter(([id, ok]) => !check(id, ok));
-  if (failed.length) { byId(failed[0][0]).focus(); return; }
+  const failed = FIELDS.filter((field) => !check(field));
+  if (failed.length) {
+    const first = byId(failed[0].id);
+    (failed[0].group ? first.querySelector("input") : first).focus();
+    tally();
+    return;
+  }
   const button = byId("submit");
   button.disabled = true;
   button.textContent = "Saving your spot";
   try {
-    await save(false);
+    await Promise.all([save(false), pause(calm() ? 0 : 450)]);
   } catch (error) {
     button.disabled = false;
     labelButton();
@@ -857,15 +1207,16 @@ async function join() {
   const back = returnTo;
   returnTo = 0;
   if (back === STEPS.length - 1) { finish(); return; }
-  show(back || 1);
+  turn(back || 1);
 }
 
 async function finish() {
+  if (!check(PHONE)) { byId("phone").focus(); return; }
   const button = byId("submit");
   button.disabled = true;
   button.textContent = "Sending your answers";
   try {
-    await save(false);
+    await Promise.all([save(false), pause(calm() ? 0 : 350)]);
   } catch (error) {
     button.disabled = false;
     labelButton();
@@ -877,48 +1228,31 @@ async function finish() {
   const first = now.name.split(/\s+/)[0];
   byId("done-title").textContent = first ? "You are all set, " + first + "." : "You are all set.";
   byId("done-email").textContent = now.email;
-  show(STEPS.length - 1);
+  turn(STEPS.length - 1);
 }
 
 function forward() {
-  if (STEPS[at] === "more") finish(); else show(at + 1);
+  if (STEPS[at] === "more") finish(); else turn(at + 1);
 }
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
+  if (byId("submit").disabled || form.classList.contains("leaving")) return;
   say("");
-  if (byId("submit").disabled) return;
   if (STEPS[at] === "contact") join(); else forward();
 });
 
-byId("back").addEventListener("click", () => { say(""); show(at - 1); });
+byId("back").addEventListener("click", () => { say(""); turn(at - 1); });
 
 // The address is shown back to them, with a way to fix it.
 form.querySelectorAll("[data-change]").forEach((button) => button.addEventListener("click", () => {
   say("");
   returnTo = at;
-  show(0);
-  byId("email").focus();
+  turn(0);
 }));
 
-form.addEventListener("change", (event) => {
-  if (event.target.name === "work") {
-    const other = event.target.value === "Something else";
-    byId("work-more").hidden = !other;
-    if (!other) byId("work-other-text").value = "";
-  }
-  labelButton();
-});
+form.addEventListener("change", labelButton);
 form.addEventListener("input", labelButton);
-
-// One tap answers a single choice question and moves on. Keyboard users move on with Next instead.
-form.addEventListener("click", (event) => {
-  const input = event.target;
-  if (!(input instanceof HTMLInputElement) || input.type !== "radio" || event.detail === 0) return;
-  if (input.name === "work" && input.value === "Something else") { setTimeout(() => byId("work-other-text").focus(), 0); return; }
-  const from = at;
-  setTimeout(() => { if (at === from) forward(); }, 260);
-});
 
 // On a phone, keep the early access button within reach between the hero and the form.
 const dock = byId("dock");
