@@ -153,11 +153,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
 .views{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,0.14)}
 .view{min-height:32px;padding:0 13px;border:0;border-radius:999px;background:transparent;color:var(--on-ink);font:600 0.8125rem/1 var(--font);cursor:pointer}
 .view[aria-pressed="true"]{background:var(--plate);color:var(--ink)}
-.out-stop{margin-top:8px;font-size:1.125rem;font-weight:700;letter-spacing:-0.02em;line-height:1.25}
-.out-stop span{display:block;margin-bottom:3px;font-size:0.8125rem;font-weight:600;letter-spacing:0;line-height:1.3;color:var(--on-ink-muted);font-variant-numeric:tabular-nums}
+.out-stop{display:flex;align-items:baseline;gap:10px;margin-top:10px;font-size:1.125rem;font-weight:700;letter-spacing:-0.02em;line-height:1.25}
+.out-stop span{flex:none;font-size:0.8125rem;font-weight:600;letter-spacing:0;color:var(--on-ink-muted);font-variant-numeric:tabular-nums}
 .out-stop + dl{margin-top:8px}
-.out-stop.then{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin-top:0;padding-top:8px;border-top:1px solid rgba(255,255,255,0.16);font-size:0.9375rem;font-weight:600;color:var(--on-ink-muted)}
-.out-stop.then span{flex:none;margin:0}
+.out-stop.then{margin-top:0;padding-top:10px;border-top:1px solid rgba(255,255,255,0.16);font-size:0.9375rem;font-weight:600;color:var(--on-ink-muted)}
 .out-go{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:8px}
 .out-map{position:relative;flex:1 1 146px;display:flex;align-items:center;justify-content:flex-end;height:44px;padding:0 8px;border-radius:10px;overflow:hidden;background:rgba(255,255,255,0.07)}
 .out-map svg{position:absolute}
@@ -377,7 +376,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
                 <div class="out-tag"><b>Today</b>
                   <span class="views" role="group" aria-label="Whose screen this is"><button type="button" class="view" data-view="sub" aria-pressed="true">Sub</button><button type="button" class="view" data-view="helper" aria-pressed="false">Helper</button></span>
                 </div>
-                <p class="out-stop"><span>8:00 AM to 12:30 PM</span>Deck boards and rail</p>
+                <p class="out-stop"><span>8:00 AM</span>Deck boards and rail</p>
                 <div class="out-go">
                   <p class="out-map"><svg class="roads" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32 120 21 300 5" stroke-width="6"/><path d="M0 9 150 0M96 44 300 30M36 0 60 44M117 0 105 44M198 0 213 44M261 0 251 44" stroke-width="3"/></svg><svg class="pin" viewBox="0 0 16 20" aria-hidden="true"><path d="M8 .8C4.2.8 1.2 3.7 1.2 7.4c0 4.6 5.4 10.3 6.8 11.8 1.4-1.5 6.8-7.2 6.8-11.8C14.8 3.7 11.8.8 8 .8Z"/><circle cx="8" cy="7.4" r="2.5"/></svg><b>Google Maps</b></p>
                   <p class="out-act"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.9 6.4h2.9l1.5-2.1h5.4l1.5 2.1h2.9a1.1 1.1 0 0 1 1.1 1.1v7.2a1.1 1.1 0 0 1-1.1 1.1H2.9a1.1 1.1 0 0 1-1.1-1.1V7.5a1.1 1.1 0 0 1 1.1-1.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="10" cy="10.9" r="2.9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><b>Take photos</b><span>CompanyCam</span></p>
@@ -394,7 +393,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
                   <div><dt>Notes</dt><dd>Replace 14 deck boards</dd></div>
                   <div><dt>Pay and prices</dt><dd>Not shown</dd></div>
                 </dl>
-                <p class="out-stop then"><span>1:30 to 3:30 PM</span>Storm door install</p>
+                <p class="out-stop then"><span>1:30 PM</span>Storm door install</p>
                 <p class="out-foot">Shows today only. Tomorrow it is gone.</p>
               </div>
             </div>
@@ -825,16 +824,17 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
             <div class="select">
               <select id="work" name="work" autocomplete="off" required>
                 <option value="" selected disabled hidden>Select your industry</option>
-                <option>Cleaning</option>
-                <option>Electrical</option>
                 <option>Handyman</option>
-                <option>HVAC</option>
-                <option>Landscaping and lawn care</option>
-                <option>New construction</option>
+                <option>Restoration</option>
+                <option>General Contractor</option>
+                <option>New Construction</option>
                 <option>Painting</option>
-                <option>Plumbing</option>
-                <option>Remodeling and general contracting</option>
                 <option>Roofing</option>
+                <option>Decks &amp; Fences</option>
+                <option>Landscaping</option>
+                <option>Electrician</option>
+                <option>Plumber</option>
+                <option>HVAC</option>
                 <option>Other</option>
               </select>
             </div>
