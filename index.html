@@ -57,7 +57,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
   </a>
   <nav aria-label="On this page">
     <a href="#how-a-job-runs">How it runs</a>
-    <a href="#review">The app</a>
+    <a href="#connects">How it connects</a>
     <a href="#works-with">Works with</a>
   </nav>
   <a class="btn" href="#early-access">Get early access</a>
@@ -181,51 +181,93 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
   </ol>
 </section>
 
+<!-- flow:start -->
 <style>
-.review{padding:0 0 96px}
-.review-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
-.stage{position:relative;display:flex;align-items:flex-start;gap:36px;width:min(1320px,100% - 48px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));margin:48px auto 0;padding:40px 56px 56px;border-radius:28px;background:var(--plate)}
-.stage::before,.stage::after{content:"";position:absolute;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--ink)}
-.stage::before{left:20px}
-.stage::after{right:20px}
-.shot{margin:0;min-width:0}
-.shot figcaption{margin-bottom:14px;font-size:0.9375rem;font-weight:600;line-height:1.3}
-.shot-desk{flex:1.4528 1 0}
-.shot-desk img{display:block;width:100%;height:auto;border:1.5px solid var(--ink);border-radius:14px;background:var(--surface)}
-.shot-phone{flex:0.4802 1 0}
-.bezel{padding:3.5%;border-radius:40px;background:var(--ink)}
-.bezel img{display:block;width:100%;height:auto;border-radius:31px;background:var(--ground)}
-.stage-note{margin-top:16px;font-size:0.9375rem;color:var(--muted)}
-.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:44px;padding:0;list-style:none}
-.notes h3{font-size:1.25rem;font-weight:700;letter-spacing:-0.025em}
-.notes p{margin-top:8px;font-size:1rem;color:var(--muted)}
-@media (max-width:1100px){.stage{flex-direction:column;align-items:center;padding:36px 44px 48px}.stage::before,.stage::after{display:none}.shot-desk{flex:none;width:100%}.shot-phone{flex:none;width:268px}}
-@media (max-width:860px){.review{padding-bottom:64px}.review-head{grid-template-columns:1fr;gap:20px}.stage{margin-top:36px;padding:28px 24px 36px;border-radius:22px}.stage::before,.stage::after{display:none}.shot-desk{display:none}.shot-phone{width:min(280px,100%)}.shot-phone figcaption{text-align:center}.notes{grid-template-columns:1fr;gap:26px;margin-top:36px}}
+.connects{padding:0 0 96px}
+.connects-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.flow{margin:56px 0 0}
+.flow svg{display:block;width:100%;height:auto;overflow:visible}
+.flow .narrow{display:none;max-width:440px;margin-inline:auto}
+.flow text{font-family:var(--font)}
+.f-head{font-size:13px;font-weight:600;fill:var(--muted)}
+.f-in path{fill:none;stroke:var(--field);stroke-width:1.5}
+.f-out path{fill:none;stroke:var(--ink);stroke-width:1.75}
+.f-dot{fill:var(--plate);stroke:var(--ink);stroke-width:1}
+.f-tool rect{fill:var(--surface);stroke:var(--field);stroke-width:1.5}
+.f-tool .t{font-size:14.5px;font-weight:600;fill:var(--ink)}
+.f-tool .s{font-size:12.5px;fill:var(--muted)}
+.f-spot rect{fill:var(--ink)}
+.f-spot .t{font-size:17px;font-weight:700;letter-spacing:-0.015em;fill:var(--on-ink)}
+.f-spot .s{font-size:13px;fill:var(--on-ink-muted)}
+.f-plate rect{fill:var(--plate)}
+.f-plate circle{fill:var(--ink)}
+.f-plate .w{font-size:27px;font-weight:700;letter-spacing:-0.035em;fill:var(--ink);text-anchor:middle}
+.f-plate .s{font-size:12.5px;font-weight:500;fill:var(--ink);text-anchor:middle}
+.f-verbs{font-size:13.5px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.f-pin-in{fill:var(--field)}
+.f-pin-out{fill:var(--plate);stroke:var(--ink);stroke-width:1.5}
+.narrow .f-tool .t{font-size:13px}
+.narrow .f-spot .t{font-size:15.5px}
+.narrow .f-spot .s{font-size:12px}
+.narrow .f-plate .w{font-size:23px}
+.narrow .f-plate .s{font-size:11.5px}
+.narrow .f-verbs{font-size:12.5px}
+.narrow .f-head{font-size:12.5px}
+@media (max-width:960px){.flow .wide{display:none}.flow .narrow{display:block}}
+@media (max-width:860px){.connects{padding-bottom:64px}.connects-head{grid-template-columns:1fr;gap:20px}.flow{margin-top:36px}}
+@media (prefers-reduced-motion:reduce){.f-dot{display:none}}
 </style>
-<section class="review" id="review">
-  <div class="wrap review-head">
-    <h2>AI writes it.<br>A person signs it.</h2>
-    <p class="lede">This is what your estimator opens in the morning. The scope is written. The price sits next to the market. A second AI has already argued with the number the way a homeowner would. What is left is the judgment call, and that is the part you hired a person for.</p>
-  </div>
-  <div class="stage">
-    <figure class="shot shot-desk">
-      <figcaption>At the desk</figcaption>
-      <img src="review-desk.webp" width="1200" height="826" loading="lazy" decoding="async" alt="Sillplate on a desktop. A drafted scope of work for a sample bathroom job, the estimator’s price beside the market price, a stress test that reads in range, and buttons to approve the scope or send it back.">
-    </figure>
-    <figure class="shot shot-phone">
-      <figcaption>In the truck</figcaption>
-      <div class="bezel"><img src="review-phone.webp" width="390" height="844" loading="lazy" decoding="async" alt="Sillplate on a phone. The estimator’s approval screen for the same sample job, with each scope and its price, one line the AI suggests adding, and buttons to approve and pass to the owner or send back with notes."></div>
-    </figure>
-  </div>
+<section class="connects" id="connects">
   <div class="wrap">
-    <p class="stage-note">Design preview with a sample job. Chip is the AI that does the writing.</p>
-    <ul class="notes">
-      <li><h3>The scope, already written</h3><p>Summary, included work, conditions and limitations. The lines a customer could argue about are settled on paper.</p></li>
-      <li><h3>Your number beside the market</h3><p>The estimator’s price next to a blind market price, scope by scope. You see the gap before the customer does.</p></li>
-      <li><h3>One tap, either way</h3><p>Approve it or send it back with notes. Nothing reaches a customer on its own.</p></li>
-    </ul>
+    <div class="connects-head">
+      <h2>Every tool in.<br>Everything in its place.</h2>
+      <p class="lede">A text, a photo, a payment. Each one shows up in a different app, and each one belongs to a customer and a job. Sillplate reads what comes in, works out where it belongs and puts it there, in the tools you already run.</p>
+    </div>
+    <figure class="flow">
+      <p class="sr">Diagram. Six kinds of tools feed Sillplate: jobs and customers; photos and measurements; books and payments; phones, email and files; leads and marketing; and supplies and automation. Sillplate reads each item, matches it and files it in the right spot: the right customer, the right job, the right line in the books, or the right person.</p>
+<svg class="wide" viewBox="0 0 1120 472" aria-hidden="true" focusable="false">
+<text class="f-head" x="0" y="22">Comes in from your tools</text><text class="f-head" x="820" y="22">Lands in the right spot</text>
+<g class="f-in"><path d="M280,74 C347,74 347,236.5 420,236.5"/><path d="M280,146 C347,146 347,243.5 420,243.5"/><path d="M280,218 C347,218 347,250.5 420,250.5"/><path d="M280,290 C347,290 347,257.5 420,257.5"/><path d="M280,362 C347,362 347,264.5 420,264.5"/><path d="M280,434 C347,434 347,271.5 420,271.5"/></g>
+<g class="f-out"><path d="M680,240.5 C753,240.5 753,92 820,92"/><path d="M680,249.5 C753,249.5 753,200 820,200"/><path d="M680,258.5 C753,258.5 753,308 820,308"/><path d="M680,267.5 C753,267.5 753,416 820,416"/></g>
+<g><circle class="f-dot" r="3.5"><animateMotion dur="2.6s" begin="-0s" repeatCount="indefinite" path="M280,74 C347,74 347,236.5 420,236.5"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="2.6s" begin="-0.4s" repeatCount="indefinite" path="M280,146 C347,146 347,243.5 420,243.5"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="2.6s" begin="-0.9s" repeatCount="indefinite" path="M280,218 C347,218 347,250.5 420,250.5"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="2.6s" begin="-1.3s" repeatCount="indefinite" path="M280,290 C347,290 347,257.5 420,257.5"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="2.6s" begin="-1.7s" repeatCount="indefinite" path="M280,362 C347,362 347,264.5 420,264.5"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="2.6s" begin="-2.1s" repeatCount="indefinite" path="M280,434 C347,434 347,271.5 420,271.5"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="2.6s" begin="-1.3s" repeatCount="indefinite" path="M680,240.5 C753,240.5 753,92 820,92"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="2.6s" begin="-2s" repeatCount="indefinite" path="M680,249.5 C753,249.5 753,200 820,200"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="2.6s" begin="-2.6s" repeatCount="indefinite" path="M680,258.5 C753,258.5 753,308 820,308"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="2.6s" begin="-3.2s" repeatCount="indefinite" path="M680,267.5 C753,267.5 753,416 820,416"/></circle></g>
+<g class="f-tool"><rect x="0.75" y="44" width="278.5" height="60" rx="12"/><text class="t" x="18" y="70">Jobs and customers</text><text class="s" x="18" y="89">requests, quotes, visits</text></g>
+<g class="f-tool"><rect x="0.75" y="116" width="278.5" height="60" rx="12"/><text class="t" x="18" y="142">Photos and measurements</text><text class="s" x="18" y="161">site photos, notes, roof reports</text></g>
+<g class="f-tool"><rect x="0.75" y="188" width="278.5" height="60" rx="12"/><text class="t" x="18" y="214">Books and payments</text><text class="s" x="18" y="233">payments, bills, payroll</text></g>
+<g class="f-tool"><rect x="0.75" y="260" width="278.5" height="60" rx="12"/><text class="t" x="18" y="286">Phones, email and files</text><text class="s" x="18" y="305">calls, texts, emails</text></g>
+<g class="f-tool"><rect x="0.75" y="332" width="278.5" height="60" rx="12"/><text class="t" x="18" y="358">Leads and marketing</text><text class="s" x="18" y="377">new leads, reviews</text></g>
+<g class="f-tool"><rect x="0.75" y="404" width="278.5" height="60" rx="12"/><text class="t" x="18" y="430">Supplies and automation</text><text class="s" x="18" y="449">purchases, anything else you wire in</text></g>
+<g class="f-plate"><rect x="414" y="210" width="272" height="88" rx="14"/><circle cx="442" cy="254" r="9"/><circle cx="658" cy="254" r="9"/><text class="w" x="550" y="251">sillplate</text><text class="s" x="550" y="273">One clean source of truth</text></g>
+<text class="f-verbs" x="550" y="328">Reads it. Matches it. Files it.</text>
+<g class="f-spot"><rect x="820" y="44" width="300" height="96" rx="14"/><text class="t" x="846" y="80">The right customer</text><text class="s" x="846" y="103">Every call, text and email</text><text class="s" x="846" y="121">on one record.</text></g>
+<g class="f-spot"><rect x="820" y="152" width="300" height="96" rx="14"/><text class="t" x="846" y="188">The right job</text><text class="s" x="846" y="211">Photos, notes and costs on</text><text class="s" x="846" y="229">the job they belong to.</text></g>
+<g class="f-spot"><rect x="820" y="260" width="300" height="96" rx="14"/><text class="t" x="846" y="296">The right line in the books</text><text class="s" x="846" y="319">Payments and purchases</text><text class="s" x="846" y="337">matched to the job.</text></g>
+<g class="f-spot"><rect x="820" y="368" width="300" height="96" rx="14"/><text class="t" x="846" y="404">The right person</text><text class="s" x="846" y="427">Anything that needs a yes</text><text class="s" x="846" y="445">goes to whoever gives it.</text></g>
+<g><circle class="f-pin-in" cx="280" cy="74" r="3.5"/><circle class="f-pin-in" cx="280" cy="146" r="3.5"/><circle class="f-pin-in" cx="280" cy="218" r="3.5"/><circle class="f-pin-in" cx="280" cy="290" r="3.5"/><circle class="f-pin-in" cx="280" cy="362" r="3.5"/><circle class="f-pin-in" cx="280" cy="434" r="3.5"/><circle class="f-pin-out" cx="820" cy="92" r="5"/><circle class="f-pin-out" cx="820" cy="200" r="5"/><circle class="f-pin-out" cx="820" cy="308" r="5"/><circle class="f-pin-out" cx="820" cy="416" r="5"/></g>
+</svg>
+<svg class="narrow" viewBox="0 0 342 694" aria-hidden="true" focusable="false">
+<text class="f-head" x="16" y="14">Comes in from your tools</text>
+<g class="f-in"><path d="M6,59 V208 C6,222 26,216 26,234"/><path d="M336,59 V208 C336,222 316,216 316,234"/><path d="M16,53 H12 Q6,53 6,59"/><path d="M326,53 H330 Q336,53 336,59"/><path d="M16,115 H12 Q6,115 6,121"/><path d="M326,115 H330 Q336,115 336,121"/><path d="M16,177 H12 Q6,177 6,183"/><path d="M326,177 H330 Q336,177 336,183"/></g>
+<g class="f-out"><path d="M26,290 C26,308 6,302 6,320 V645 Q6,651 12,651 H18"/><path d="M6,399 Q6,405 12,405 H18"/><path d="M6,481 Q6,487 12,487 H18"/><path d="M6,563 Q6,569 12,569 H18"/></g>
+<g><circle class="f-dot" r="3.5"><animateMotion dur="3.1s" begin="-0s" repeatCount="indefinite" path="M16,53 H12 Q6,53 6,59 V208 C6,222 26,216 26,234"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="3.1s" begin="-0.4s" repeatCount="indefinite" path="M326,53 H330 Q336,53 336,59 V208 C336,222 316,216 316,234"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="2.1s" begin="-0.7s" repeatCount="indefinite" path="M16,115 H12 Q6,115 6,121 V208 C6,222 26,216 26,234"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="2.1s" begin="-1.1s" repeatCount="indefinite" path="M326,115 H330 Q336,115 336,121 V208 C336,222 316,216 316,234"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="1.1s" begin="-1.5s" repeatCount="indefinite" path="M16,177 H12 Q6,177 6,183 V208 C6,222 26,216 26,234"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="1.1s" begin="-1.9s" repeatCount="indefinite" path="M326,177 H330 Q336,177 336,183 V208 C336,222 316,216 316,234"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="2.3s" begin="-0.9s" repeatCount="indefinite" path="M26,290 C26,308 6,302 6,320 V399 Q6,405 12,405 H18"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="3.6s" begin="-1.7s" repeatCount="indefinite" path="M26,290 C26,308 6,302 6,320 V481 Q6,487 12,487 H18"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="4.9s" begin="-2.5s" repeatCount="indefinite" path="M26,290 C26,308 6,302 6,320 V563 Q6,569 12,569 H18"/></circle><circle class="f-dot" r="3.5"><animateMotion dur="6.2s" begin="-3.3s" repeatCount="indefinite" path="M26,290 C26,308 6,302 6,320 V645 Q6,651 12,651 H18"/></circle></g>
+<g class="f-tool"><rect x="16.8" y="26" width="147.5" height="54" rx="11"/><text class="t" x="29" y="49">Jobs and</text><text class="t" x="29" y="66">customers</text></g>
+<g class="f-tool"><rect x="177.8" y="26" width="147.5" height="54" rx="11"/><text class="t" x="190" y="49">Photos and</text><text class="t" x="190" y="66">measurements</text></g>
+<g class="f-tool"><rect x="16.8" y="88" width="147.5" height="54" rx="11"/><text class="t" x="29" y="111">Books and</text><text class="t" x="29" y="128">payments</text></g>
+<g class="f-tool"><rect x="177.8" y="88" width="147.5" height="54" rx="11"/><text class="t" x="190" y="111">Phones, email</text><text class="t" x="190" y="128">and files</text></g>
+<g class="f-tool"><rect x="16.8" y="150" width="147.5" height="54" rx="11"/><text class="t" x="29" y="173">Leads and</text><text class="t" x="29" y="190">marketing</text></g>
+<g class="f-tool"><rect x="177.8" y="150" width="147.5" height="54" rx="11"/><text class="t" x="190" y="173">Supplies and</text><text class="t" x="190" y="190">automation</text></g>
+<g class="f-plate"><rect x="0" y="230" width="342" height="64" rx="13"/><circle cx="26" cy="262" r="7"/><circle cx="316" cy="262" r="7"/><text class="w" x="171" y="260">sillplate</text><text class="s" x="171" y="278">One clean source of truth</text></g>
+<text class="f-verbs" x="171" y="320">Reads it. Matches it. Files it.</text>
+<text class="f-head" x="18" y="354">Lands in the right spot</text>
+<g class="f-spot"><rect x="18" y="368" width="324" height="74" rx="13"/><text class="t" x="38" y="396">The right customer</text><text class="s" x="38" y="415">Every call, text and email</text><text class="s" x="38" y="431">on one record.</text></g>
+<g class="f-spot"><rect x="18" y="450" width="324" height="74" rx="13"/><text class="t" x="38" y="478">The right job</text><text class="s" x="38" y="497">Photos, notes and costs on</text><text class="s" x="38" y="513">the job they belong to.</text></g>
+<g class="f-spot"><rect x="18" y="532" width="324" height="74" rx="13"/><text class="t" x="38" y="560">The right line in the books</text><text class="s" x="38" y="579">Payments and purchases</text><text class="s" x="38" y="595">matched to the job.</text></g>
+<g class="f-spot"><rect x="18" y="614" width="324" height="74" rx="13"/><text class="t" x="38" y="642">The right person</text><text class="s" x="38" y="661">Anything that needs a yes</text><text class="s" x="38" y="677">goes to whoever gives it.</text></g>
+<g><circle class="f-pin-in" cx="16" cy="53" r="3"/><circle class="f-pin-in" cx="326" cy="53" r="3"/><circle class="f-pin-in" cx="16" cy="115" r="3"/><circle class="f-pin-in" cx="326" cy="115" r="3"/><circle class="f-pin-in" cx="16" cy="177" r="3"/><circle class="f-pin-in" cx="326" cy="177" r="3"/><circle class="f-pin-out" cx="18" cy="405" r="4.5"/><circle class="f-pin-out" cx="18" cy="487" r="4.5"/><circle class="f-pin-out" cx="18" cy="569" r="4.5"/><circle class="f-pin-out" cx="18" cy="651" r="4.5"/></g>
+</svg>
+    </figure>
   </div>
 </section>
+<!-- flow:end -->
 
 <style>
 .works{border-top:1px solid var(--line);padding:88px 0}
@@ -248,7 +290,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
     <div class="works-head">
       <h2>Keep your tools. All of them.</h2>
       <div>
-        <p class="lede">Sillplate is product agnostic. It is not one more app to move into. It sits under the software you already pay for, reads from it and writes back to it. Jobber shop, ServiceTitan shop or spreadsheet shop, the plate goes underneath.</p>
+        <p class="lede">Sillplate is product agnostic. It is not one more app to move into. It sits under the software you already pay for. Jobber shop, ServiceTitan shop or spreadsheet shop, the plate goes underneath.</p>
         <ul class="key" aria-label="Key">
           <li class="tool live">Connected in our own company today</li>
           <li class="tool">On the build list</li>
@@ -258,23 +300,23 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
     <div class="kinds">
     <div class="kind">
       <h3>Jobs and customers</h3>
-      <ul class="tools"><li class="tool live">Jobber<span class="sr">, connected today</span></li><li class="tool">Housecall Pro</li><li class="tool">ServiceTitan</li><li class="tool">Buildertrend</li><li class="tool">JobNimbus</li><li class="tool">AccuLynx</li><li class="tool">JobTread</li><li class="tool">Procore</li><li class="tool">HubSpot</li></ul>
+      <ul class="tools"><li class="tool live">Jobber<span class="sr">, connected today</span></li><li class="tool">Housecall Pro</li><li class="tool">ServiceTitan</li><li class="tool">Buildertrend</li><li class="tool">JobNimbus</li><li class="tool">AccuLynx</li><li class="tool">JobTread</li><li class="tool">Leap</li><li class="tool">Procore</li><li class="tool">HubSpot</li></ul>
     </div>
     <div class="kind">
       <h3>Photos and measurements</h3>
       <ul class="tools"><li class="tool live">CompanyCam<span class="sr">, connected today</span></li><li class="tool">EagleView</li><li class="tool">Roofr</li></ul>
     </div>
     <div class="kind">
-      <h3>Books, payroll and payments</h3>
-      <ul class="tools"><li class="tool">QuickBooks</li><li class="tool">Xero</li><li class="tool">Gusto</li><li class="tool">Stripe</li><li class="tool">Square</li><li class="tool">Wisetack</li><li class="tool">Bank feeds</li></ul>
+      <h3>Books and payments</h3>
+      <ul class="tools"><li class="tool live">QuickBooks<span class="sr">, connected today</span></li><li class="tool">Xero</li><li class="tool">Gusto</li><li class="tool">Stripe</li><li class="tool">Square</li><li class="tool">Wisetack</li><li class="tool">Bank feeds</li></ul>
     </div>
     <div class="kind">
       <h3>Phones, email and files</h3>
       <ul class="tools"><li class="tool live">Quo<span class="sr">, connected today</span></li><li class="tool live">Google Workspace<span class="sr">, connected today</span></li><li class="tool">Microsoft 365</li><li class="tool">CallRail</li><li class="tool">Dropbox</li><li class="tool">DocuSign</li></ul>
     </div>
     <div class="kind">
-      <h3>Leads, reviews and marketing</h3>
-      <ul class="tools"><li class="tool">Thumbtack</li><li class="tool">Angi</li><li class="tool">Google Local Services Ads</li><li class="tool">Mailchimp</li><li class="tool">NiceJob</li><li class="tool">Wix</li></ul>
+      <h3>Leads and marketing</h3>
+      <ul class="tools"><li class="tool live">Google Local Services Ads<span class="sr">, connected today</span></li><li class="tool live">Wix<span class="sr">, connected today</span></li><li class="tool">Thumbtack</li><li class="tool">Angi</li><li class="tool">NiceJob</li><li class="tool">Mailchimp</li></ul>
     </div>
     <div class="kind">
       <h3>Supplies and automation</h3>
@@ -344,6 +386,26 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
 .pill span{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border:1.5px solid var(--field);border-radius:999px;background:var(--surface);font-size:0.9375rem;font-weight:500;line-height:1}
 .pill input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
 .pill input:focus-visible + span{outline:3px solid var(--plate);outline-offset:2px}
+.field ::placeholder{color:var(--muted);opacity:0.75}
+.block{margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}
+.block > :first-child{margin-top:0}
+.select{position:relative}
+.select select{width:100%;min-height:52px;padding:0 46px 0 16px;border:1.5px solid var(--field);border-radius:12px;background:var(--surface);color:var(--ink);font:400 1rem/1.4 var(--font);-webkit-appearance:none;appearance:none;cursor:pointer}
+.select select.empty{color:var(--muted)}
+.select select:focus{outline:3px solid rgba(240,160,48,0.6);outline-offset:1px;border-color:var(--ink)}
+.select::after{content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);pointer-events:none}
+.picks{display:grid;gap:8px;margin-top:12px}
+.pick{position:relative;display:block}
+.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick-box{display:flex;align-items:flex-start;gap:14px;padding:13px 16px;border:1.5px solid var(--field);border-radius:14px;background:var(--surface)}
+.pick-mark{flex:none;width:22px;height:22px;margin-top:1px;border:1.5px solid var(--field);border-radius:7px;background:var(--surface)}
+.pick-text{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pick-text b{font-size:0.9375rem;font-weight:600;line-height:1.3}
+.pick-text small{font-size:0.875rem;line-height:1.35;color:var(--muted)}
+.pick input:checked + .pick-box{border-color:var(--ink);background:var(--ground)}
+.pick input:checked + .pick-box .pick-mark{border-color:var(--ink);background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.6 7.4l3 3 5.8-6.8' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.pick input:focus-visible + .pick-box{outline:3px solid var(--plate);outline-offset:2px}
+@media (hover:hover){.pick:hover .pick-box,.pill:hover span{border-color:var(--ink)}}
 .field[hidden]{display:none}
 .card .field.more{margin-top:14px}
 .card .field.wide{margin-top:26px}
@@ -357,13 +419,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .done h3{font-size:1.5rem;font-weight:700}
 .done p{margin-top:10px;color:var(--muted)}
-@media (max-width:860px){.access{padding:64px 0}.access .cols{grid-template-columns:1fr;gap:36px}.access .cols > div:first-child{position:static}.card{width:calc(100% - 24px);padding:22px}.plate-bar{width:calc(100% - 12px)}.grid2{grid-template-columns:1fr}.pills{gap:8px}.pill span{min-height:38px;padding:0 13px;font-size:0.875rem}}
+@media (max-width:860px){.access{padding:64px 0}.access .cols{grid-template-columns:1fr;gap:36px}.access .cols > div:first-child{position:static}.card{width:calc(100% - 24px);padding:22px}.plate-bar{width:calc(100% - 12px)}.grid2{grid-template-columns:1fr}.pills{gap:8px}.pill span{min-height:40px;padding:0 14px;font-size:0.875rem}.pick-box{gap:11px;padding:12px 13px}.pick-mark{width:20px;height:20px}.pick-text b{font-size:0.875rem}.pick-text small{font-size:0.8125rem}}
 </style>
 <section class="access" id="early-access">
   <div class="wrap cols">
     <div>
       <h2>Get early access.</h2>
-      <p class="lede">We are opening Sillplate to a small group of home improvement companies first. Tell us about yours and we will reach out.</p>
+      <p class="lede">We are opening Sillplate to a small group of home improvement companies first. Tell us about yours and we will reach out. It takes about a minute.</p>
       <p class="fine">We will only email you about Sillplate. No newsletter and no sales calls you did not ask for.</p>
     </div>
     <div class="form-stack">
@@ -390,85 +452,77 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
           </div>
         </div>
 
-        <fieldset class="group">
-          <legend>What kind of work do you do?</legend>
-          <div class="pills">
-            <label class="pill"><input type="radio" name="work" id="work-handyman" value="Handyman"><span>Handyman</span></label>
-            <label class="pill"><input type="radio" name="work" id="work-remodeling" value="Remodeling"><span>Remodeling</span></label>
-            <label class="pill"><input type="radio" name="work" id="work-newconstruction" value="New construction"><span>New construction</span></label>
-            <label class="pill"><input type="radio" name="work" id="work-painting" value="Painting"><span>Painting</span></label>
-            <label class="pill"><input type="radio" name="work" id="work-decks" value="Decks and exteriors"><span>Decks and exteriors</span></label>
-            <label class="pill"><input type="radio" name="work" id="work-roofing" value="Roofing and siding"><span>Roofing and siding</span></label>
-            <label class="pill"><input type="radio" name="work" id="work-flooring" value="Flooring"><span>Flooring</span></label>
-            <label class="pill"><input type="radio" name="work" id="work-hvac" value="HVAC"><span>HVAC</span></label>
-            <label class="pill"><input type="radio" name="work" id="work-plumbing" value="Plumbing"><span>Plumbing</span></label>
-            <label class="pill"><input type="radio" name="work" id="work-electrical" value="Electrical"><span>Electrical</span></label>
-            <label class="pill"><input type="radio" name="work" id="work-landscaping" value="Landscaping and lawn care"><span>Landscaping and lawn care</span></label>
-            <label class="pill"><input type="radio" name="work" id="work-cleaning" value="Cleaning"><span>Cleaning</span></label>
-            <label class="pill"><input type="radio" name="work" id="work-restoration" value="Restoration"><span>Restoration</span></label>
-            <label class="pill"><input type="radio" name="work" id="work-other" value="Something else"><span>Something else</span></label>
+        <div class="block">
+          <div class="field">
+            <label for="work">What kind of work do you do?</label>
+            <div class="select">
+              <select id="work" name="work">
+                <option value="">Choose one</option>
+                <option>Handyman</option>
+                <option>Remodeling</option>
+                <option>New construction</option>
+                <option>Painting</option>
+                <option>Decks and exteriors</option>
+                <option>Roofing and siding</option>
+                <option>Flooring</option>
+                <option>HVAC</option>
+                <option>Plumbing</option>
+                <option>Electrical</option>
+                <option>Landscaping and lawn care</option>
+                <option>Cleaning</option>
+                <option>Restoration</option>
+                <option>Something else</option>
+              </select>
+            </div>
           </div>
           <div class="field more" id="work-more" hidden>
             <label for="work-other-text">What kind of work?</label>
             <input id="work-other-text" name="work_other" type="text" autocomplete="off" maxlength="80">
           </div>
-        </fieldset>
 
-        <fieldset class="group">
-          <legend>How big is your team?</legend>
-          <div class="pills">
-            <label class="pill"><input type="radio" name="team" id="team-1" value="Just me"><span>Just me</span></label>
-            <label class="pill"><input type="radio" name="team" id="team-2-5" value="2 to 5"><span>2 to 5</span></label>
-            <label class="pill"><input type="radio" name="team" id="team-6-15" value="6 to 15"><span>6 to 15</span></label>
-            <label class="pill"><input type="radio" name="team" id="team-16-50" value="16 to 50"><span>16 to 50</span></label>
-            <label class="pill"><input type="radio" name="team" id="team-50" value="Over 50"><span>Over 50</span></label>
-          </div>
-        </fieldset>
+          <fieldset class="group">
+            <legend>How big is your team?</legend>
+            <div class="pills">
+              <label class="pill"><input type="radio" name="team" id="team-1" value="Just me"><span>Just me</span></label>
+              <label class="pill"><input type="radio" name="team" id="team-2-5" value="2 to 5"><span>2 to 5</span></label>
+              <label class="pill"><input type="radio" name="team" id="team-6-15" value="6 to 15"><span>6 to 15</span></label>
+              <label class="pill"><input type="radio" name="team" id="team-16-50" value="16 to 50"><span>16 to 50</span></label>
+              <label class="pill"><input type="radio" name="team" id="team-50" value="Over 50"><span>Over 50</span></label>
+            </div>
+          </fieldset>
 
-        <fieldset class="group">
-          <legend>How many estimates do you send a month?</legend>
-          <div class="pills">
-            <label class="pill"><input type="radio" name="estimates" id="est-20" value="Under 20"><span>Under 20</span></label>
-            <label class="pill"><input type="radio" name="estimates" id="est-50" value="20 to 50"><span>20 to 50</span></label>
-            <label class="pill"><input type="radio" name="estimates" id="est-100" value="51 to 100"><span>51 to 100</span></label>
-            <label class="pill"><input type="radio" name="estimates" id="est-over" value="Over 100"><span>Over 100</span></label>
-          </div>
-        </fieldset>
+          <fieldset class="group">
+            <legend>How many estimates do you send a month?</legend>
+            <div class="pills">
+              <label class="pill"><input type="radio" name="estimates" id="est-20" value="Under 20"><span>Under 20</span></label>
+              <label class="pill"><input type="radio" name="estimates" id="est-50" value="20 to 50"><span>20 to 50</span></label>
+              <label class="pill"><input type="radio" name="estimates" id="est-100" value="51 to 100"><span>51 to 100</span></label>
+              <label class="pill"><input type="radio" name="estimates" id="est-over" value="Over 100"><span>Over 100</span></label>
+            </div>
+          </fieldset>
+        </div>
 
-        <fieldset class="group">
-          <legend>What do you run on today? <small>Pick all that apply.</small></legend>
-          <div class="pills">
-            <label class="pill"><input type="checkbox" name="tools" id="tool-jobber" value="Jobber"><span>Jobber</span></label>
-            <label class="pill"><input type="checkbox" name="tools" id="tool-housecall" value="Housecall Pro"><span>Housecall Pro</span></label>
-            <label class="pill"><input type="checkbox" name="tools" id="tool-servicetitan" value="ServiceTitan"><span>ServiceTitan</span></label>
-            <label class="pill"><input type="checkbox" name="tools" id="tool-buildertrend" value="Buildertrend"><span>Buildertrend</span></label>
-            <label class="pill"><input type="checkbox" name="tools" id="tool-jobnimbus" value="JobNimbus"><span>JobNimbus</span></label>
-            <label class="pill"><input type="checkbox" name="tools" id="tool-acculynx" value="AccuLynx"><span>AccuLynx</span></label>
-            <label class="pill"><input type="checkbox" name="tools" id="tool-companycam" value="CompanyCam"><span>CompanyCam</span></label>
-            <label class="pill"><input type="checkbox" name="tools" id="tool-quickbooks" value="QuickBooks"><span>QuickBooks</span></label>
-            <label class="pill"><input type="checkbox" name="tools" id="tool-xero" value="Xero"><span>Xero</span></label>
-            <label class="pill"><input type="checkbox" name="tools" id="tool-gusto" value="Gusto"><span>Gusto</span></label>
-            <label class="pill"><input type="checkbox" name="tools" id="tool-stripe" value="Stripe"><span>Stripe</span></label>
-            <label class="pill"><input type="checkbox" name="tools" id="tool-square" value="Square"><span>Square</span></label>
-            <label class="pill"><input type="checkbox" name="tools" id="tool-quo" value="Quo"><span>Quo (OpenPhone)</span></label>
-            <label class="pill"><input type="checkbox" name="tools" id="tool-google" value="Google Workspace"><span>Google Workspace</span></label>
-            <label class="pill"><input type="checkbox" name="tools" id="tool-microsoft" value="Microsoft 365"><span>Microsoft 365</span></label>
-            <label class="pill"><input type="checkbox" name="tools" id="tool-mailchimp" value="Mailchimp"><span>Mailchimp</span></label>
-            <label class="pill"><input type="checkbox" name="tools" id="tool-thumbtack" value="Thumbtack"><span>Thumbtack</span></label>
-            <label class="pill"><input type="checkbox" name="tools" id="tool-zapier" value="Zapier"><span>Zapier</span></label>
-            <label class="pill"><input type="checkbox" name="tools" id="tool-spreadsheets" value="Spreadsheets"><span>Spreadsheets</span></label>
-            <label class="pill"><input type="checkbox" name="tools" id="tool-paper" value="Pen and paper"><span>Pen and paper</span></label>
-            <label class="pill"><input type="checkbox" name="tools" id="tool-other" value="Something else"><span>Something else</span></label>
+        <div class="block">
+          <fieldset class="group">
+            <legend>What do you run on today? <small>Pick all that apply.</small></legend>
+            <div class="picks">
+              <label class="pick"><input type="checkbox" name="tools" id="tool-jobs" value="Jobs and customers"><span class="pick-box"><span class="pick-mark" aria-hidden="true"></span><span class="pick-text"><b>Jobs and customers</b><small>Jobber, Housecall&nbsp;Pro, ServiceTitan</small></span></span></label>
+              <label class="pick"><input type="checkbox" name="tools" id="tool-photos" value="Photos and measurements"><span class="pick-box"><span class="pick-mark" aria-hidden="true"></span><span class="pick-text"><b>Photos and measurements</b><small>CompanyCam, EagleView, Roofr</small></span></span></label>
+              <label class="pick"><input type="checkbox" name="tools" id="tool-books" value="Books and payments"><span class="pick-box"><span class="pick-mark" aria-hidden="true"></span><span class="pick-text"><b>Books and payments</b><small>QuickBooks, Gusto, Stripe</small></span></span></label>
+              <label class="pick"><input type="checkbox" name="tools" id="tool-phones" value="Phones, email and files"><span class="pick-box"><span class="pick-mark" aria-hidden="true"></span><span class="pick-text"><b>Phones, email and files</b><small>Quo, Gmail, Outlook</small></span></span></label>
+              <label class="pick"><input type="checkbox" name="tools" id="tool-leads" value="Leads and marketing"><span class="pick-box"><span class="pick-mark" aria-hidden="true"></span><span class="pick-text"><b>Leads and marketing</b><small>Thumbtack, NiceJob, Mailchimp</small></span></span></label>
+              <label class="pick"><input type="checkbox" name="tools" id="tool-supplies" value="Supplies and automation"><span class="pick-box"><span class="pick-mark" aria-hidden="true"></span><span class="pick-text"><b>Supplies and automation</b><small>The&nbsp;Home&nbsp;Depot, Zapier, Make</small></span></span></label>
+              <label class="pick"><input type="checkbox" name="tools" id="tool-paper" value="Spreadsheets and paper"><span class="pick-box"><span class="pick-mark" aria-hidden="true"></span><span class="pick-text"><b>Spreadsheets and paper</b><small>Excel, Google&nbsp;Sheets, a&nbsp;notebook</small></span></span></label>
+            </div>
+          </fieldset>
+          <div class="field wide">
+            <label for="tools-named">Which ones? <small>(optional)</small></label>
+            <input id="tools-named" name="tools_named" type="text" autocomplete="off" maxlength="160" placeholder="Jobber, QuickBooks, Quo">
           </div>
-          <div class="field more" id="tools-more" hidden>
-            <label for="tools-other-text">Which ones?</label>
-            <input id="tools-other-text" name="tools_other" type="text" autocomplete="off" maxlength="120">
+          <div class="field wide">
+            <label for="headache">What eats your nights? <small>(optional)</small></label>
+            <textarea id="headache" name="headache" rows="3"></textarea>
           </div>
-        </fieldset>
-
-        <div class="field wide">
-          <label for="headache">What eats your nights? <small>(optional)</small></label>
-          <textarea id="headache" name="headache" rows="3"></textarea>
         </div>
 
         <div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
@@ -553,17 +607,17 @@ if ("IntersectionObserver" in window) {
   });
 }
 
-// "Something else" opens a line to say what.
-function showMore(triggerId, moreId) {
-  const more = document.getElementById(moreId);
-  const picked = document.getElementById(triggerId).checked;
+// "Something else" opens a line to say what kind of work.
+const work = document.getElementById("work");
+function syncWork() {
+  const more = document.getElementById("work-more");
+  const picked = work.value === "Something else";
   more.hidden = !picked;
   if (!picked) more.querySelector("input").value = "";
+  work.classList.toggle("empty", work.value === "");
 }
-form.addEventListener("change", (event) => {
-  if (event.target.name === "work") showMore("work-other", "work-more");
-  if (event.target.name === "tools") showMore("tool-other", "tools-more");
-});
+work.addEventListener("change", syncWork);
+syncWork();
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -581,13 +635,15 @@ form.addEventListener("submit", async (event) => {
     const data = new FormData(form);
     if (!data.get("website")) {
       const text = (key) => String(data.get(key) || "").trim();
-      const named = (value, key) => (value === "Something else" && text(key) ? "Something else: " + text(key) : value);
       const body = new URLSearchParams();
       for (const key of ["name", "company", "email", "phone", "team", "estimates", "headache"]) {
         body.append(ENTRY[key], text(key));
       }
-      body.append(ENTRY.work, named(text("work"), "work_other"));
-      body.append(ENTRY.tools, data.getAll("tools").map((value) => named(value, "tools_other")).join(", "));
+      const kind = text("work");
+      body.append(ENTRY.work, kind === "Something else" && text("work_other") ? "Something else: " + text("work_other") : kind);
+      const tools = data.getAll("tools");
+      if (text("tools_named")) tools.push("Named: " + text("tools_named"));
+      body.append(ENTRY.tools, tools.join("; "));
       await fetch(FORM_ENDPOINT, { method: "POST", mode: "no-cors", body });
     }
     form.reset();
