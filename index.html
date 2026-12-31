@@ -225,6 +225,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
 .pill span{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border:1.5px solid var(--field);border-radius:999px;background:var(--surface);font-size:0.9375rem;font-weight:500;line-height:1}
 .pill input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
 .pill input:focus-visible + span{outline:3px solid var(--plate);outline-offset:2px}
+.field[hidden]{display:none}
+.card .field.more{margin-top:14px}
 .card .field.wide{margin-top:26px}
 .card .btn{width:100%;margin-top:28px}
 .status{margin-top:14px;font-size:0.9375rem;line-height:1.45;color:var(--muted)}
@@ -232,7 +234,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .done h3{font-size:1.5rem;font-weight:700}
 .done p{margin-top:10px;color:var(--muted)}
-@media (max-width:860px){.access{padding:64px 0}.access .cols{grid-template-columns:1fr;gap:36px}.access .cols > div:first-child{position:static}.card{width:calc(100% - 24px);padding:22px}.plate-bar{width:calc(100% - 12px)}.grid2{grid-template-columns:1fr}}
+@media (max-width:860px){.access{padding:64px 0}.access .cols{grid-template-columns:1fr;gap:36px}.access .cols > div:first-child{position:static}.card{width:calc(100% - 24px);padding:22px}.plate-bar{width:calc(100% - 12px)}.grid2{grid-template-columns:1fr}.pills{gap:8px}.pill span{min-height:38px;padding:0 13px;font-size:0.875rem}}
 </style>
 <section class="access" id="early-access">
   <div class="wrap cols">
@@ -270,10 +272,22 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
           <div class="pills">
             <label class="pill"><input type="radio" name="work" id="work-handyman" value="Handyman"><span>Handyman</span></label>
             <label class="pill"><input type="radio" name="work" id="work-remodeling" value="Remodeling"><span>Remodeling</span></label>
+            <label class="pill"><input type="radio" name="work" id="work-newconstruction" value="New construction"><span>New construction</span></label>
             <label class="pill"><input type="radio" name="work" id="work-painting" value="Painting"><span>Painting</span></label>
             <label class="pill"><input type="radio" name="work" id="work-decks" value="Decks and exteriors"><span>Decks and exteriors</span></label>
             <label class="pill"><input type="radio" name="work" id="work-roofing" value="Roofing and siding"><span>Roofing and siding</span></label>
+            <label class="pill"><input type="radio" name="work" id="work-flooring" value="Flooring"><span>Flooring</span></label>
+            <label class="pill"><input type="radio" name="work" id="work-hvac" value="HVAC"><span>HVAC</span></label>
+            <label class="pill"><input type="radio" name="work" id="work-plumbing" value="Plumbing"><span>Plumbing</span></label>
+            <label class="pill"><input type="radio" name="work" id="work-electrical" value="Electrical"><span>Electrical</span></label>
+            <label class="pill"><input type="radio" name="work" id="work-landscaping" value="Landscaping and lawn care"><span>Landscaping and lawn care</span></label>
+            <label class="pill"><input type="radio" name="work" id="work-cleaning" value="Cleaning"><span>Cleaning</span></label>
+            <label class="pill"><input type="radio" name="work" id="work-restoration" value="Restoration"><span>Restoration</span></label>
             <label class="pill"><input type="radio" name="work" id="work-other" value="Something else"><span>Something else</span></label>
+          </div>
+          <div class="field more" id="work-more" hidden>
+            <label for="work-other-text">What kind of work?</label>
+            <input id="work-other-text" name="work_other" type="text" autocomplete="off" maxlength="80">
           </div>
         </fieldset>
 
@@ -304,11 +318,24 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
             <label class="pill"><input type="checkbox" name="tools" id="tool-jobber" value="Jobber"><span>Jobber</span></label>
             <label class="pill"><input type="checkbox" name="tools" id="tool-companycam" value="CompanyCam"><span>CompanyCam</span></label>
             <label class="pill"><input type="checkbox" name="tools" id="tool-quickbooks" value="QuickBooks"><span>QuickBooks</span></label>
+            <label class="pill"><input type="checkbox" name="tools" id="tool-quo" value="Quo"><span>Quo (OpenPhone)</span></label>
+            <label class="pill"><input type="checkbox" name="tools" id="tool-google" value="Google Workspace"><span>Google Workspace</span></label>
+            <label class="pill"><input type="checkbox" name="tools" id="tool-microsoft" value="Microsoft 365"><span>Microsoft 365</span></label>
+            <label class="pill"><input type="checkbox" name="tools" id="tool-gusto" value="Gusto"><span>Gusto</span></label>
+            <label class="pill"><input type="checkbox" name="tools" id="tool-xero" value="Xero"><span>Xero</span></label>
+            <label class="pill"><input type="checkbox" name="tools" id="tool-stripe" value="Stripe"><span>Stripe</span></label>
+            <label class="pill"><input type="checkbox" name="tools" id="tool-square" value="Square"><span>Square</span></label>
+            <label class="pill"><input type="checkbox" name="tools" id="tool-mailchimp" value="Mailchimp"><span>Mailchimp</span></label>
             <label class="pill"><input type="checkbox" name="tools" id="tool-housecall" value="Housecall Pro"><span>Housecall Pro</span></label>
             <label class="pill"><input type="checkbox" name="tools" id="tool-servicetitan" value="ServiceTitan"><span>ServiceTitan</span></label>
             <label class="pill"><input type="checkbox" name="tools" id="tool-buildertrend" value="Buildertrend"><span>Buildertrend</span></label>
             <label class="pill"><input type="checkbox" name="tools" id="tool-spreadsheets" value="Spreadsheets"><span>Spreadsheets</span></label>
             <label class="pill"><input type="checkbox" name="tools" id="tool-paper" value="Pen and paper"><span>Pen and paper</span></label>
+            <label class="pill"><input type="checkbox" name="tools" id="tool-other" value="Something else"><span>Something else</span></label>
+          </div>
+          <div class="field more" id="tools-more" hidden>
+            <label for="tools-other-text">Which ones?</label>
+            <input id="tools-other-text" name="tools_other" type="text" autocomplete="off" maxlength="120">
           </div>
         </fieldset>
 
@@ -384,6 +411,18 @@ required.forEach(([id, ok]) => {
   });
 });
 
+// "Something else" opens a line to say what.
+function showMore(triggerId, moreId) {
+  const more = document.getElementById(moreId);
+  const picked = document.getElementById(triggerId).checked;
+  more.hidden = !picked;
+  if (!picked) more.querySelector("input").value = "";
+}
+form.addEventListener("change", (event) => {
+  if (event.target.name === "work") showMore("work-other", "work-more");
+  if (event.target.name === "tools") showMore("tool-other", "tools-more");
+});
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   statusLine.textContent = "";
@@ -399,11 +438,14 @@ form.addEventListener("submit", async (event) => {
   try {
     const data = new FormData(form);
     if (!data.get("website")) {
+      const text = (key) => String(data.get(key) || "").trim();
+      const named = (value, key) => (value === "Something else" && text(key) ? "Something else: " + text(key) : value);
       const body = new URLSearchParams();
-      for (const key of ["name", "company", "email", "phone", "work", "team", "estimates", "headache"]) {
-        body.append(ENTRY[key], String(data.get(key) || "").trim());
+      for (const key of ["name", "company", "email", "phone", "team", "estimates", "headache"]) {
+        body.append(ENTRY[key], text(key));
       }
-      body.append(ENTRY.tools, data.getAll("tools").join(", "));
+      body.append(ENTRY.work, named(text("work"), "work_other"));
+      body.append(ENTRY.tools, data.getAll("tools").map((value) => named(value, "tools_other")).join(", "));
       await fetch(FORM_ENDPOINT, { method: "POST", mode: "no-cors", body });
     }
     form.reset();
