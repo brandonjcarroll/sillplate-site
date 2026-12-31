@@ -58,7 +58,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
   <nav aria-label="On this page">
     <a href="#connects">What it does</a>
     <a href="#works-with">Works with</a>
-    <a href="#story">Our story</a>
   </nav>
   <a class="btn" href="#early-access">Get early access</a>
 </header>
@@ -513,76 +512,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--plate);outline-offs
 </section>
 
 <style>
-.proof{background:var(--ink);color:var(--on-ink);padding:72px 0}
-.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
-.hook{margin-top:20px;max-width:17em;font-size:1.375rem;font-weight:500;line-height:1.4;letter-spacing:-0.01em;color:var(--on-ink)}
-.story-body p{color:var(--on-ink-muted);max-width:32em}
-.story-body p + p{margin-top:16px}
-.story-body b{color:var(--on-ink);font-weight:600}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:26px 0 0;padding:0;list-style:none}
-.facts strong{display:block;font-size:clamp(1.75rem,3vw,2.25rem);font-weight:700;letter-spacing:-0.035em;line-height:1.1;color:var(--plate);font-variant-numeric:tabular-nums}
-.facts span{display:block;margin-top:6px;font-size:0.9375rem;line-height:1.4;color:var(--on-ink-muted)}
-.saving{margin:44px 0 0;padding:30px 0 0;border-top:1px solid rgba(255,255,255,0.18)}
-.saving figcaption{font-size:1.25rem;font-weight:700;letter-spacing:-0.02em}
-.lane{display:grid;grid-template-columns:190px minmax(0,1fr) 230px;gap:12px 28px;align-items:center;margin-top:22px}
-.who{font-size:1rem;font-weight:600;line-height:1.3}
-.who span{display:block;margin-top:2px;font-size:0.9375rem;font-weight:400;color:var(--on-ink-muted)}
-.bar{display:flex;gap:3px;height:52px}
-.bar span{flex:1;display:flex;align-items:center;justify-content:center;min-width:0;border-radius:9px;font-size:0.9375rem;font-weight:600;line-height:1}
-.bar.hand span{border:1.5px solid var(--on-ink-muted);color:var(--on-ink)}
-.bar.now{width:16.667%}
-.bar.now span{background:var(--plate);color:var(--ink)}
-.year{font-size:0.9375rem;line-height:1.35;color:var(--on-ink-muted)}
-.year b{display:block;font-size:1.75rem;font-weight:700;letter-spacing:-0.03em;line-height:1.1;color:var(--on-ink)}
-.year.now b{color:var(--plate)}
-.sum{margin:22px 0 0 218px;max-width:46em;font-size:0.875rem;line-height:1.5;color:var(--on-ink-muted)}
-.wins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin:40px 0 0;padding:30px 0 0;border-top:1px solid rgba(255,255,255,0.18);list-style:none}
-.wins h3{position:relative;padding-left:20px;font-size:1.25rem;font-weight:700;letter-spacing:-0.025em;line-height:1.2}
-.wins h3::before{content:"";position:absolute;left:0;top:0.42em;width:9px;height:9px;border-radius:50%;background:var(--plate)}
-.wins p{margin-top:8px;padding-left:20px;font-size:1rem;line-height:1.5;color:var(--on-ink-muted)}
-@media (max-width:860px){.proof{padding:52px 0}.story{grid-template-columns:1fr;gap:26px}.hook{font-size:1.25rem}.saving{margin-top:36px;padding-top:26px}.lane{grid-template-columns:1fr;gap:8px;margin-top:22px}.who span{display:inline;margin:0 0 0 8px}.year b{display:inline;font-size:1.375rem;margin-right:2px}.bar{height:46px}.bar span{font-size:0.875rem}.sum{margin-left:0;margin-top:20px}.wins{grid-template-columns:1fr;gap:20px;margin-top:36px;padding-top:26px}.wins h3{font-size:1.125rem}.wins p{margin-top:4px}}
-@media (max-width:480px){.bar.now span{font-size:0}}
-</style>
-<section class="proof" id="story">
-  <div class="wrap">
-    <div class="story">
-      <div>
-        <h2>You know the 9 PM job.</h2>
-        <p class="hook">The crew is home. The truck is parked. And today’s estimates still have to be written.</p>
-        <ul class="facts">
-          <li><strong>1,011</strong><span>estimates written in 2026</span></li>
-          <li><strong>$1M+</strong><span>signed in 2026 by a team of 8</span></li>
-        </ul>
-      </div>
-      <div class="story-body">
-        <p>We run an eight-person home improvement company in Ocean Pines, Maryland. In 2026 we wrote <b>1,011 estimates</b>, about thirty minutes each. That is 500 hours. <b>Twelve work weeks of typing.</b></p>
-        <p>So we built the thing that does the typing. <b>By 7:30 the next morning, the drafts are waiting.</b> The estimator signs off. Then the owner. No estimate goes out without both.</p>
-      </div>
-    </div>
-    <figure class="saving">
-      <figcaption>Your time on one estimate</figcaption>
-      <div class="lane">
-        <p class="who">By hand <span>30 minutes, at 9 PM</span></p>
-        <div class="bar hand" aria-hidden="true"><span>Sort</span><span>Write</span><span>Price</span><span>Build</span></div>
-        <p class="year"><b>500 hours</b> a year</p>
-      </div>
-      <div class="lane">
-        <p class="who">With Sillplate <span>5 minutes is our target</span></p>
-        <div class="bar now" aria-hidden="true"><span>Review</span></div>
-        <p class="year now"><b>About 85 hours</b> a year, at our target</p>
-      </div>
-      <p class="sum">By hand, you sort the photos and notes, write the scope, check the price and build the quote. With Sillplate, AI does all four overnight and you review and approve. Both totals count the 1,011 estimates we wrote in 2026.</p>
-    </figure>
-    <ul class="wins">
-      <li><h3>Your nights back</h3><p>The typing happens while you sleep.</p></li>
-      <li><h3>Estimates customers love</h3><p>Our customers love the detail and the quality of the estimate they get.</p></li>
-      <li><h3>Priced right</h3><p>Every price is tested against the market before it goes out.</p></li>
-    </ul>
-  </div>
-</section>
-
-<style>
-.access{padding:80px 0 76px}
+.access{border-top:1px solid var(--line);padding:80px 0 76px}
 .access .cols{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
 .access .cols > div:first-child{position:sticky;top:32px}
 .access .lede{margin-top:20px}
